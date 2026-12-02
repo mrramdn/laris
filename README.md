@@ -96,6 +96,13 @@ scripts                   migrasi dan data contoh
 docs                      abstraksi, diagram dan materi presentasi
 ```
 
+## Dokumen
+
+- `docs/laris-presentasi.pdf`: materi presentasi (abstraksi, use case, activity diagram, ER diagram, arsitektur,
+  prototipe).
+- `docs/presentasi.html`: sumber materi presentasi; buka di browser lalu cetak ke PDF untuk membuatnya ulang.
+- `docs/abstraksi.md`: abstraksi dan kata kunci.
+
 ## Deploy
 
 Image dibangun dari `Dockerfile` (Next.js `output: "standalone"`). Saat kontainer menyala, `dist/migrate.mjs`

@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laris — Presentasi Pengembangan Aplikasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-screen: #eceff3;
+      --surface: #ffffff;
+      --sunken: #f6f7f9;
+      --ink: #1b1f27;
+      --ink-2: #4b5362;
+      --ink-3: #7b8494;
+      --line: #e8eaee;
+      --line-strong: #d5d9e0;
+      --accent: #ea580c;
+      --accent-soft: #fff1e7;
+      --accent-ink: #b84208;
+      --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      background: var(--bg-screen);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 18px;
+      line-height: 1.5;
+      padding: 32px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .slide {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      background: var(--surface);
+      padding: 50px 64px 56px 64px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 12px rgb(27 31 39 / 0.08);
+      border: 1px solid var(--line);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        gap: 0;
+        display: block;
+      }
+      .slide {
+        box-shadow: none;
+        border: none;
+        margin: 0;
+      }
+    }
+
+    /* Typography */
+    h1 {
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    h3 {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 19px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: var(--ink-2);
+      margin-top: -10px;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+      margin-bottom: 10px;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .slide-compact {
+      padding-top: 38px;
+    }
+
+    .slide-compact .eyebrow {
+      margin-bottom: 4px;
+    }
+
+    .slide-compact h2 {
+      margin-bottom: 10px;
+    }
+
+    .slide-compact .subtitle {
+      margin-top: -4px;
+      margin-bottom: 10px;
+    }
+
+    /* Footer */
+    .slide-footer {
+      position: absolute;
+      left: 64px;
+      right: 64px;
+      bottom: 22px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    /* Cover Slide */
+    .slide-cover {
+      justify-content: space-between;
+      padding: 64px;
+    }
+
+    .cover-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .cover-tag {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .cover-main {
+      max-width: 820px;
+    }
+
+    .cover-main h1 {
+      font-size: 68px;
+      margin-bottom: 18px;
+    }
+
+    .cover-sub {
+      font-size: 24px;
+      line-height: 1.45;
+      color: var(--ink-2);
+      font-weight: 400;
+    }
+
+    .cover-meta {
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .meta-label {
+      font-size: 13px;
+      color: var(--ink-3);
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .meta-value a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Abstract Slide */
+    .abstract-box {
+      margin-top: 18px;
+      padding: 32px 36px;
+      background: var(--sunken);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .abstract-box p {
+      font-size: 20px;
+      line-height: 1.72;
+      color: var(--ink);
+      text-align: left;
+    }
+
+    .keywords {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--ink-2);
+    }
+
+    .keywords strong {
+      color: var(--ink);
+      margin-right: 4px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Two-column layout */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 12px;
+      flex: 1;
+      align-items: start;
+    }
+
+    .col-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 28px 30px;
+      background: var(--surface);
+      height: 100%;
+    }
+
+    .col-card.accent-tint {
+      border-color: #f6cfb9;
+      background: #fffaf6;
+    }
+
+    .col-head {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .col-head.neutral {
+      background: var(--sunken);
+      color: var(--ink-2);
+    }
+
+    .col-head.orange {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .clean-list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: baseline;
+      font-size: 19px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .list-num {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    th {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-3);
+      background: var(--sunken);
+      border-top: 1px solid var(--line);
+    }
+
+    td {
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    td.muted {
+      color: var(--ink-2);
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .mark-yes {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .mark-no {
+      color: var(--ink-3);
+      font-size: 16px;
+    }
+
+    .menu-name {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .menu-group {
+      display: inline-block;
+      font-size: 13px;
+      color: var(--ink-3);
+      margin-left: 8px;
+      font-weight: 500;
+    }
+
+    /* Compact Data Dictionary Table */
+    .dict-table th {
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    .dict-table td {
+      padding: 4px 12px;
+      font-size: 13px;
+      line-height: 1.38;
+      vertical-align: top;
+    }
+
+    .dict-table .tbl-name {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .dict-table .col-list {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    .dict-note {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    /* SVG Diagram Container */
+    .diagram-wrap {
+      width: 1152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .diagram-wrap svg {
+      display: block;
+      font-family: var(--font-sans);
+    }
+
+    .release-note {
+      margin-top: 22px;
+      padding: 16px 22px;
+      background: var(--sunken);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 16px;
+      color: var(--ink-2);
+    }
+
+    .release-note strong {
+      color: var(--ink);
+    }
+
+    /* Tech Table */
+    .tech-table th {
+      padding: 14px 18px;
+      font-size: 14px;
+    }
+
+    .tech-table td {
+      padding: 13px 18px;
+      font-size: 16.5px;
+      line-height: 1.45;
+    }
+
+    .tech-layer {
+      font-weight: 600;
+      color: var(--ink-2);
+      width: 210px;
+    }
+
+    .tech-stack {
+      font-weight: 700;
+      color: var(--ink);
+      width: 270px;
+    }
+
+    /* Prototype Slides */
+    .proto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 6px;
+    }
+
+    .proto-grid.desktop-mobile {
+      grid-template-columns: 2.15fr 1fr;
+    }
+
+    .proto-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .proto-frame {
+      height: 440px;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      background: var(--sunken);
+      overflow: hidden;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .proto-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .proto-caption {
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--ink-2);
+    }
+
+    /* Rules 2x2 Grid */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 14px;
+    }
+
+    .rule-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 26px 28px;
+      background: var(--surface);
+    }
+
+    .rule-idx {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      margin-bottom: 12px;
+    }
+
+    .rule-card h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .rule-card p {
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--ink-2);
+    }
+
+    /* Live Demo Slide */
+    .demo-url-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 28px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid #f6cfb9;
+      margin-bottom: 24px;
+    }
+
+    .demo-url {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--accent-ink);
+      text-decoration: none;
+      letter-spacing: -0.015em;
+    }
+
+    .demo-badge {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-ink);
+      background: #ffffff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid #f6cfb9;
+    }
+
+    .demo-layout {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .demo-table th {
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+
+    .demo-table td {
+      padding: 12px 14px;
+      font-size: 16px;
+    }
+
+    .demo-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .demo-steps li {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 12px;
+      align-items: baseline;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .step-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--sunken);
+      border: 1px solid var(--line-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Closing Slide */
+    .slide-closing {
+      justify-content: space-between;
+    }
+
+    .closing-points {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-width: 960px;
+    }
+
+    .closing-point {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 14px;
+      align-items: baseline;
+      font-size: 20px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .closing-thanks {
+      border-top: 1px solid var(--line);
+      padding-top: 28px;
+      margin-bottom: 38px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .closing-thanks h3 {
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .closing-thanks span {
+      font-size: 17px;
+      color: var(--ink-2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide slide-cover">
+    <div class="cover-top">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 16.5 10 11l3.5 3.5L19 7.5" />
+          <path d="M14.5 7.5H19V12" />
+        </svg>
+      </span>
+      <span class="cover-tag">Presentasi Proyek</span>
+    </div>
+
+    <div class="cover-main">
+      <h1>Laris</h1>
+      <p class="cover-sub">Aplikasi kasir berbasis web untuk toko kopi specialty</p>
+    </div>
+
+    <div class="cover-meta">
+      <div>
+        <div class="meta-label">Mata kuliah</div>
+        <div class="meta-value">Pengembangan Aplikasi</div>
+      </div>
+      <div>
+        <div class="meta-label">Nama</div>
+        <div class="meta-value">Rifki Ramdani</div>
+      </div>
+      <div>
+        <div class="meta-label">Demo</div>
+        <div class="meta-value"><a href="https://laris.mrramdn.com">laris.mrramdn.com</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: ABSTRAKSI -->
+  <section class="slide">
+    <div class="eyebrow">Ringkasan</div>
+    <h2>Abstraksi</h2>
+
+    <div class="abstract-box">
+      <p>Toko kopi skala kecil yang menjual minuman sekaligus menyangrai biji kopi sendiri sering mencatat penjualan dan persediaan secara manual. Pencatatan terpisah tersebut menyebabkan selisih antara jumlah stok fisik, hasil sangrai, dan catatan kas harian. Laris adalah aplikasi kasir berbasis web yang dirancang untuk menyatukan pencatatan transaksi, pengelolaan stok, dan pencatatan batch sangrai dalam satu sistem. Aplikasi ini digunakan oleh dua peran, yaitu kasir untuk memproses penjualan serta mencetak struk, dan admin atau pemilik untuk memantau dashboard pendapatan, mengelola produk, menyesuaikan stok, mencatat hasil sangrai, serta mengatur akun pengguna. Laris dibangun menggunakan Next.js, TypeScript, Drizzle ORM, dan MySQL, lalu dijalankan dalam kontainer Docker pada server cloud di belakang nginx dan Cloudflare. Hasilnya adalah aplikasi yang dapat diakses langsung pada laris.mrramdn.com lengkap dengan data contoh untuk pengujian.</p>
+    </div>
+
+    <div class="keywords">
+      <strong>Kata kunci:</strong>
+      <span class="pill">aplikasi kasir</span>
+      <span class="pill">point of sale</span>
+      <span class="pill">kopi specialty</span>
+      <span class="pill">manajemen stok</span>
+      <span class="pill">Next.js</span>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Laris · Pengembangan Aplikasi</span>
+      <span class="num">2 / 20</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 3: LATAR BELAKANG DAN TUJUAN -->
+  <section class="slide">
+    <div class="eyebrow">Konteks</div>
+    <h2>Latar belakang dan tujuan</h2>
+
+    <div class="two-col">
+      <div class="col-card">
+        <span class="col-head neutral">Masalah</span>
+        <ul class="clean-list">
+          <li>
+            <span class="list-num">01</span>
+            <span>Penjualan dan persediaan dicatat manual sehingga catatan kas dan stok sering berselisih.</span>
+          </li>
+          <li>
+            <span class="list-num">02</span>
+            <span>Hasil sangrai biji kopi belum otomatis menambah stok kantong yang siap dijual.</span>
+          </li>
+          <li>
+            <span class="list-num">03</span>
+            <span>Pemilik sulit memantau omzet harian, produk terlaris, dan stok yang mulai menipis.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="col-card accent-tint">
+        <span class="col-head orange">Tujuan</span>
+        <ul class="clean-list">
+          <li>
+            <span class="list-num">01</span>
+            <span>Menyediakan kasir web yang menghitung total transaksi dan memotong stok secara otomatis.</span>
+          </li>
+          <li>
+            <span class="list-num">02</span>
+            <span>Menghubungkan catatan batch sangrai dan pembatalan transaksi ke riwayat mutasi stok.</span>
+          </li>
+          <li>
+            <span class="list-num">03</span>
+            <span>Menyajikan dashboard pendapatan serta pemisahan hak akses antara admin dan kasir.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Laris · Pengembangan Aplikasi</span>
+      <span class="num">3 / 20</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 4: AKTOR DAN FITUR -->
+  <section class="slide slide-compact">
+    <div class="eyebrow">Hak Akses</div>
+    <h2>Aktor dan fitur</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 210px;">Menu</th>
+          <th class="center" style="width: 100px;">Admin</th>
+          <th class="center" style="width: 100px;">Kasir</th>
+          <th>Fungsi utama</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="menu-name">Kasir</span><span class="menu-group">Penjualan</span></td>
+          <td class="center"><span class="mark-yes" aria-label="Ya">&#10003;</span></td>
+          <td class="center"><span class="mark-yes" aria-label="Ya">&#10003;</span></td>
+          <td class="muted">Cari produk, atur keranjang dan diskon, proses bayar tunai, QRIS, atau debit, lalu cetak struk.</td>
+        </tr>
+        <tr>
+          <td><span class="menu-name">Transaksi</span><span class="menu-group">Penjualan</span></td>
+          <td class="center"><span class="mark-yes" aria-label="Ya">&#10003;</span></td>
+          <td class="center"><span class="mark-yes" aria-label="Ya">&#10003;</span></td>
+          <td class="muted">Saring riwayat penjualan dan cetak ulang struk; pembatalan transaksi hanya tersedia untuk admin.</td>
+        </tr>
+        <tr>
+          <td><span class="menu-name">Dashboard</span><span class="menu-group">Kelola</span></td>
+          <td class="center"><span class="mark-yes" aria-label="Ya">&#10003;</span></td>
+          <td class="center"><span class="mark-no">&ndash;</span></td>
+          <td class="muted">Lihat omzet hari ini dibanding kemarin, grafik 14 hari, produk terlaris, jam ramai, dan stok menipis.</td>
+        </tr>
+        <tr>
+          <td><span class="menu-name">Produk</span><span class="menu-group">Kelola</span></td>
+          <td class="center"><span class="mark-yes" aria-label="Ya">&#10003;</span></td>
+          <td class="center"><span class="mark-no">&ndash;</span></td>
+          <td class="muted">Kelola katalog dan kategori, termasuk asal, proses, tingkat sangrai, catatan rasa, dan berat biji kopi.</td>
+        </tr>
+        <tr>
+          <td><span class="menu-name">Stok</span><span class="menu-group">Kelola</span></td>
+          <td class="center"><span class="mark-yes" aria-label="Ya">&#10003;</span></td>
+          <td class="center"><span class="mark-no">&ndash;</span></td>
+          <td class="muted">Catat barang masuk, barang keluar, dan stok opname beserta riwayat mutasi setiap perubahan.</td>
+        </tr>
+        <tr>
+          <td><span class="menu-name">Sangrai</span><span class="menu-group">Kelola</span></td>
+          <td class="center"><span class="mark-yes" aria-label="Ya">&#10003;</span></td>
+          <td class="center"><span class="mark-no">&ndash;</span></td>
+          <td class="muted">Catat batch sangrai (berat mentah, matang, susut) dan tambahkan kantong hasil sangrai ke stok.</td>
+        </tr>
+        <tr>
+          <td><span class="menu-name">Pengguna</span><span class="menu-group">Kelola</span></td>
+          <td class="center"><span class="mark-yes" aria-label="Ya">&#10003;</span></td>
+          <td class="center"><span class="mark-no">&ndash;</span></td>
+          <td class="muted">Tambah akun, ubah peran antara admin dan kasir, atur ulang kata sandi, dan nonaktifkan akun.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer class="slide-footer">
+      <span>Laris · Pengembangan Aplikasi</span>
+      <span class="num">4 / 20</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 5: USE CASE DIAGRAM -->
+  <section class="slide slide-compact">
+    <div class="eyebrow">Perancangan UML</div>
+    <h2>Use case diagram</h2>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 1152 504" width="1152" height="504" role="img" aria-label="Use case diagram sistem Laris untuk aktor Kasir dan Admin">
+        <defs>
+          <marker id="uc-open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+            <path d="M 2 1.5 L 10 6 L 2 10.5" fill="none" stroke="#1b1f27" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </marker>
+          <marker id="uc-gen" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="13" markerHeight="13" orient="auto">
+            <polygon points="1,1.5 12,7 1,12.5" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" stroke-linejoin="round" />
+          </marker>
+        </defs>
+
+        <!-- System Boundary -->
+        <rect x="140" y="8" width="872" height="444" rx="8" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="160" y="34" font-size="16" font-weight="700" fill="#1b1f27">Laris</text>
+
+        <!-- Actor: Kasir (Left) -->
+        <g stroke="#1b1f27" stroke-width="1.5" fill="none" stroke-linecap="round">
+          <circle cx="66" cy="186" r="13" fill="#ffffff" />
+          <line x1="66" y1="199" x2="66" y2="240" />
+          <line x1="48" y1="212" x2="84" y2="212" />
+          <line x1="66" y1="240" x2="50" y2="268" />
+          <line x1="66" y1="240" x2="82" y2="268" />
+        </g>
+        <text x="66" y="290" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1f27">Kasir</text>
+
+        <!-- Actor: Admin (Right) -->
+        <g stroke="#1b1f27" stroke-width="1.5" fill="none" stroke-linecap="round">
+          <circle cx="1086" cy="186" r="13" fill="#ffffff" />
+          <line x1="1086" y1="199" x2="1086" y2="240" />
+          <line x1="1068" y1="212" x2="1104" y2="212" />
+          <line x1="1086" y1="240" x2="1070" y2="268" />
+          <line x1="1086" y1="240" x2="1102" y2="268" />
+        </g>
+        <text x="1086" y="290" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1f27">Admin</text>
+
+        <!-- Generalization: Admin -> Kasir -->
+        <polyline points="1086,300 1086,482 66,482 66,302" fill="none" stroke="#1b1f27" stroke-width="1.5" marker-end="url(#uc-gen)" />
+
+        <!-- Associations: Kasir -->
+        <g stroke="#1b1f27" stroke-width="1.5">
+          <line x1="90" y1="204" x2="220" y2="66" />
+          <line x1="90" y1="212" x2="202" y2="136" />
+          <line x1="90" y1="220" x2="188" y2="220" />
+          <line x1="90" y1="234" x2="190" y2="400" />
+        </g>
+
+        <!-- Associations: Admin -->
+        <g stroke="#1b1f27" stroke-width="1.5">
+          <line x1="1062" y1="204" x2="976" y2="70" />
+          <line x1="1062" y1="210" x2="976" y2="146" />
+          <line x1="1062" y1="218" x2="964" y2="214" />
+          <line x1="1062" y1="224" x2="970" y2="280" />
+          <line x1="1062" y1="230" x2="966" y2="346" />
+          <line x1="1062" y1="236" x2="970" y2="408" />
+        </g>
+
+        <!-- Include / Extend dashed arrows -->
+        <g stroke="#1b1f27" stroke-width="1.5" stroke-dasharray="6,4" fill="none">
+          <!-- Mencetak struk <<extend>> Membuat penjualan -->
+          <line x1="294" y1="157" x2="294" y2="195" marker-end="url(#uc-open)" />
+          <!-- Membuat penjualan <<include>> Memilih metode pembayaran -->
+          <line x1="294" y1="243" x2="294" y2="283" marker-end="url(#uc-open)" />
+          <!-- Membatalkan transaksi <<include>> Mengembalikan stok -->
+          <line x1="756" y1="70" x2="646" y2="70" marker-end="url(#uc-open)" />
+          <!-- Mencatat batch sangrai <<include>> Menambah stok -->
+          <line x1="756" y1="146" x2="634" y2="146" marker-end="url(#uc-open)" />
+        </g>
+
+        <!-- Relation labels -->
+        <text x="304" y="181" font-size="13" fill="#4b5362">«extend»</text>
+        <text x="304" y="268" font-size="13" fill="#4b5362">«include»</text>
+        <text x="701" y="60" text-anchor="middle" font-size="13" fill="#4b5362">«include»</text>
+        <text x="695" y="136" text-anchor="middle" font-size="13" fill="#4b5362">«include»</text>
+
+        <!-- Use Case Ellipses: Column 1 (Kasir) -->
+        <g>
+          <ellipse cx="294" cy="66" rx="74" ry="21" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+          <text x="294" y="71" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Masuk</text>
+
+          <ellipse cx="294" cy="136" rx="92" ry="21" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+          <text x="294" y="141" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Mencetak struk</text>
+
+          <!-- Single orange highlight -->
+          <ellipse cx="294" cy="220" rx="106" ry="23" fill="#fff1e7" stroke="#ea580c" stroke-width="1.5" />
+          <text x="294" y="225" text-anchor="middle" font-size="13.5" font-weight="600" fill="#b84208">Membuat penjualan</text>
+
+          <ellipse cx="294" cy="312" rx="104" ry="27" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+          <text x="294" y="308" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">
+            <tspan x="294" dy="0">Memilih metode</tspan>
+            <tspan x="294" dy="17">pembayaran</tspan>
+          </text>
+
+          <ellipse cx="294" cy="400" rx="104" ry="27" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+          <text x="294" y="396" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">
+            <tspan x="294" dy="0">Melihat riwayat</tspan>
+            <tspan x="294" dy="17">transaksi</tspan>
+          </text>
+        </g>
+
+        <!-- Use Case Ellipses: Column 2 (Admin included) -->
+        <g>
+          <ellipse cx="548" cy="70" rx="96" ry="22" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+          <text x="548" y="75" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Mengembalikan stok</text>
+
+          <ellipse cx="548" cy="146" rx="84" ry="22" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+          <text x="548" y="151" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Menambah stok</text>
+        </g>
+
+        <!-- Use Case Ellipses: Column 3 (Admin primary) -->
+        <g>
+          <ellipse cx="866" cy="70" rx="110" ry="22" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+          <text x="866" y="75" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Membatalkan transaksi</text>
+
+          <ellipse cx="866" cy="146" rx="110" ry="22" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+          <text x="866" y="151" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Mencatat batch sangrai</text>
+
+          <ellipse cx="866" cy="214" rx="98" ry="22" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+          <text x="866" y="219" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Melihat dashboard</text>
+
+          <ellipse cx="866" cy="280" rx="104" ry="26" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+          <text x="866" y="276" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">
+            <tspan x="866" dy="0">Mengelola produk</tspan>
+            <tspan x="866" dy="17">dan kategori</tspan>
+          </text>
+
+          <ellipse cx="866" cy="346" rx="100" ry="22" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+          <text x="866" y="351" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Menyesuaikan stok</text>
+
+          <ellipse cx="866" cy="408" rx="104" ry="22" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+          <text x="866" y="413" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Mengelola pengguna</text>
+        </g>
+      </svg>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Laris · Pengembangan Aplikasi</span>
+      <span class="num">5 / 20</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 6: ACTIVITY DIAGRAM - PENJUALAN -->
+  <section class="slide slide-compact">
+    <div class="eyebrow">Alur Proses</div>
+    <h2>Activity diagram: penjualan</h2>
+    <p class="subtitle">Mengikuti alur transaksi pada createSale (src/lib/sales.ts) dan moveStock (src/lib/inventory.ts).</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 1152 496" width="1152" height="496" role="img" aria-label="Activity diagram proses penjualan antara Kasir dan Sistem">
+        <defs>
+          <marker id="act-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#1b1f27" />
+          </marker>
+        </defs>
+
+        <!-- Swimlane Frame -->
+        <rect x="4" y="4" width="1144" height="488" rx="8" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <rect x="4" y="4" width="42" height="488" rx="0" fill="#f6f7f9" stroke="none" />
+        <line x1="46" y1="4" x2="46" y2="492" stroke="#1b1f27" stroke-width="1.5" />
+        <line x1="4" y1="134" x2="1148" y2="134" stroke="#1b1f27" stroke-width="1.5" />
+
+        <!-- Swimlane Labels -->
+        <text x="25" y="69" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1f27" transform="rotate(-90 25 69)">Kasir</text>
+        <text x="25" y="313" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1f27" transform="rotate(-90 25 313)">Sistem</text>
+
+        <!-- Connectors -->
+        <g fill="none" stroke="#1b1f27" stroke-width="1.5" marker-end="url(#act-arr)">
+          <!-- Kasir row -->
+          <line x1="85" y1="69" x2="110" y2="69" />
+          <line x1="268" y1="69" x2="296" y2="69" />
+          <line x1="466" y1="69" x2="494" y2="69" />
+          <line x1="674" y1="69" x2="702" y2="69" />
+          <!-- Kasir -> Sistem -->
+          <line x1="788" y1="95" x2="788" y2="238" />
+          <!-- Sistem row 1 (right to left) -->
+          <line x1="700" y1="268" x2="664" y2="268" />
+          <line x1="514" y1="268" x2="470" y2="268" />
+          <line x1="286" y1="268" x2="254" y2="268" />
+          <!-- Error returns -->
+          <polyline points="588,230 588,176 286,176" />
+          <line x1="190" y1="234" x2="190" y2="200" />
+          <line x1="190" y1="155" x2="190" y2="97" />
+          <!-- D2 [ya] -> Sistem row 2 -->
+          <line x1="190" y1="302" x2="190" y2="384" />
+          <!-- Sistem row 2 (left to right) -->
+          <line x1="276" y1="414" x2="322" y2="414" />
+          <line x1="530" y1="414" x2="576" y2="414" />
+          <line x1="734" y1="414" x2="780" y2="414" />
+          <!-- Sistem -> Kasir Cetak struk -->
+          <polyline points="938,414 1015,414 1015,97" />
+          <!-- Cetak struk -> Final -->
+          <line x1="1074" y1="69" x2="1097" y2="69" />
+        </g>
+
+        <!-- Guards -->
+        <text x="596" y="213" font-size="13" fill="#4b5362">[tidak]</text>
+        <text x="492" y="258" text-anchor="middle" font-size="13" fill="#4b5362">[ya]</text>
+        <text x="198" y="220" font-size="13" fill="#4b5362">[tidak]</text>
+        <text x="198" y="348" font-size="13" fill="#4b5362">[ya]</text>
+
+        <!-- Start Node -->
+        <circle cx="76" cy="69" r="9" fill="#1b1f27" />
+
+        <!-- Kasir Action Boxes -->
+        <rect x="112" y="43" width="156" height="52" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="190" y="65" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">
+          <tspan x="190" dy="0">Pilih produk</tspan>
+          <tspan x="190" dy="17">dan jumlah</tspan>
+        </text>
+
+        <rect x="298" y="43" width="168" height="52" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="382" y="65" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">
+          <tspan x="382" dy="0">Isi diskon, nama,</tspan>
+          <tspan x="382" dy="17">dan jenis pesanan</tspan>
+        </text>
+
+        <rect x="496" y="43" width="178" height="52" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="585" y="65" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">
+          <tspan x="585" dy="0">Pilih metode bayar</tspan>
+          <tspan x="585" dy="17">(tunai / QRIS / debit)</tspan>
+        </text>
+
+        <rect x="704" y="43" width="168" height="52" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="788" y="65" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">
+          <tspan x="788" dy="0">Jika tunai, masukkan</tspan>
+          <tspan x="788" dy="17">uang diterima</tspan>
+        </text>
+
+        <rect x="956" y="43" width="118" height="52" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="1015" y="74" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Cetak struk</text>
+
+        <!-- Final Node -->
+        <circle cx="1112" cy="69" r="12" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <circle cx="1112" cy="69" r="7" fill="#1b1f27" />
+
+        <!-- Error Box -->
+        <rect x="96" y="155" width="188" height="43" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="190" y="181" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Tampilkan pesan galat</text>
+
+        <!-- Sistem Row 1 -->
+        <rect x="700" y="240" width="176" height="56" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="788" y="264" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">
+          <tspan x="788" dy="0">Validasi input dan</tspan>
+          <tspan x="788" dy="17">kunci baris produk</tspan>
+        </text>
+
+        <polygon points="588,230 662,268 588,306 514,268" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="588" y="264" text-anchor="middle" font-size="13" font-weight="500" fill="#1b1f27">
+          <tspan x="588" dy="0">Produk aktif &amp;</tspan>
+          <tspan x="588" dy="16">stok cukup?</tspan>
+        </text>
+
+        <rect x="286" y="240" width="182" height="56" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="377" y="264" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">
+          <tspan x="377" dy="0">Hitung subtotal &amp; total</tspan>
+          <tspan x="377" dy="17">dari harga di database</tspan>
+        </text>
+
+        <polygon points="190,234 252,268 190,302 128,268" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="190" y="264" text-anchor="middle" font-size="13" font-weight="500" fill="#1b1f27">
+          <tspan x="190" dy="0">Uang</tspan>
+          <tspan x="190" dy="16">cukup?</tspan>
+        </text>
+
+        <!-- Sistem Row 2 -->
+        <rect x="104" y="386" width="172" height="56" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="190" y="410" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">
+          <tspan x="190" dy="0">Simpan penjualan,</tspan>
+          <tspan x="190" dy="17">invoice, dan item</tspan>
+        </text>
+
+        <!-- Single orange highlight -->
+        <rect x="324" y="386" width="206" height="56" rx="10" fill="#fff1e7" stroke="#ea580c" stroke-width="1.5" />
+        <text x="427" y="410" text-anchor="middle" font-size="13.5" font-weight="600" fill="#b84208">
+          <tspan x="427" dy="0">Kurangi stok dan catat</tspan>
+          <tspan x="427" dy="17">mutasi "penjualan"</tspan>
+        </text>
+
+        <rect x="578" y="386" width="156" height="56" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="656" y="419" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Commit transaksi</text>
+
+        <rect x="782" y="386" width="156" height="56" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="860" y="419" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Tampilkan struk</text>
+      </svg>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Laris · Pengembangan Aplikasi</span>
+      <span class="num">6 / 20</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 7: ACTIVITY DIAGRAM - BATCH SANGRAI -->
+  <section class="slide slide-compact">
+    <div class="eyebrow">Alur Proses</div>
+    <h2>Activity diagram: batch sangrai</h2>
+    <p class="subtitle">Mengikuti aksi createBatch (src/app/(app)/sangrai/actions.ts) khusus untuk peran admin.</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 1152 480" width="1152" height="480" role="img" aria-label="Activity diagram pencatatan batch sangrai antara Admin dan Sistem">
+        <defs>
+          <marker id="roast-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#1b1f27" />
+          </marker>
+        </defs>
+
+        <!-- Swimlane Frame -->
+        <rect x="4" y="4" width="1144" height="472" rx="8" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <rect x="4" y="4" width="42" height="472" fill="#f6f7f9" />
+        <line x1="46" y1="4" x2="46" y2="476" stroke="#1b1f27" stroke-width="1.5" />
+        <line x1="4" y1="132" x2="1148" y2="132" stroke="#1b1f27" stroke-width="1.5" />
+
+        <text x="25" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1f27" transform="rotate(-90 25 68)">Admin</text>
+        <text x="25" y="304" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1f27" transform="rotate(-90 25 304)">Sistem</text>
+
+        <!-- Connectors -->
+        <g fill="none" stroke="#1b1f27" stroke-width="1.5" marker-end="url(#roast-arr)">
+          <line x1="95" y1="68" x2="124" y2="68" />
+          <!-- Admin -> Sistem S1 -->
+          <polyline points="354,68 820,68 820,236" />
+          <!-- Sistem Row 1 (right to left) -->
+          <line x1="712" y1="266" x2="670" y2="266" />
+          <line x1="536" y1="266" x2="494" y2="266" />
+          <line x1="286" y1="266" x2="256" y2="266" />
+          <!-- Error paths -->
+          <polyline points="602,232 602,172 338,172" />
+          <line x1="182" y1="230" x2="182" y2="195" />
+          <line x1="238" y1="151" x2="238" y2="98" />
+          <!-- D2 [ya] -> Sistem Row 2 -->
+          <line x1="182" y1="302" x2="182" y2="372" />
+          <!-- Sistem Row 2 (left to right) -->
+          <line x1="278" y1="402" x2="324" y2="402" />
+          <line x1="458" y1="402" x2="504" y2="402" />
+          <line x1="716" y1="402" x2="766" y2="402" />
+          <!-- D3 [tidak] bypass -->
+          <polyline points="392,436 392,458 844,458 844,432" />
+          <!-- Commit -> Admin A2 -->
+          <polyline points="920,402 994,402 994,98" />
+          <!-- A2 -> Final -->
+          <line x1="1072" y1="68" x2="1095" y2="68" />
+        </g>
+
+        <!-- Guards -->
+        <text x="610" y="212" font-size="13" fill="#4b5362">[tidak]</text>
+        <text x="515" y="256" text-anchor="middle" font-size="13" fill="#4b5362">[ya]</text>
+        <text x="190" y="216" font-size="13" fill="#4b5362">[tidak]</text>
+        <text x="192" y="342" font-size="13" fill="#4b5362">[ya]</text>
+        <text x="481" y="392" text-anchor="middle" font-size="13" fill="#4b5362">[ya]</text>
+        <text x="404" y="451" font-size="13" fill="#4b5362">[tidak]</text>
+
+        <!-- Start Node -->
+        <circle cx="86" cy="68" r="9" fill="#1b1f27" />
+
+        <!-- Admin Actions -->
+        <rect x="126" y="40" width="228" height="56" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="240" y="64" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">
+          <tspan x="240" dy="0">Isi form batch sangrai</tspan>
+          <tspan x="240" dy="17">(biji, berat, tanggal, kantong)</tspan>
+        </text>
+
+        <rect x="916" y="40" width="156" height="56" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="994" y="64" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">
+          <tspan x="994" dy="0">Lihat kode batch</tspan>
+          <tspan x="994" dy="17">dan stok baru</tspan>
+        </text>
+
+        <!-- Final Node -->
+        <circle cx="1110" cy="68" r="12" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <circle cx="1110" cy="68" r="7" fill="#1b1f27" />
+
+        <!-- Error Box -->
+        <rect x="140" y="151" width="196" height="42" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="238" y="177" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Tampilkan pesan galat</text>
+
+        <!-- Sistem Row 1 -->
+        <rect x="712" y="238" width="216" height="56" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="820" y="262" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">
+          <tspan x="820" dy="0">Validasi input, tanggal, dan</tspan>
+          <tspan x="820" dy="17">berat matang &lt; berat mentah</tspan>
+        </text>
+
+        <polygon points="602,232 668,266 602,300 536,266" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="602" y="271" text-anchor="middle" font-size="13" font-weight="500" fill="#1b1f27">Input valid?</text>
+
+        <rect x="286" y="238" width="206" height="56" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="389" y="262" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">
+          <tspan x="389" dy="0">Cek produk biji, lacak stok,</tspan>
+          <tspan x="389" dy="17">dan batas berat kantong</tspan>
+        </text>
+
+        <polygon points="182,230 254,266 182,302 110,266" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="182" y="262" text-anchor="middle" font-size="13" font-weight="500" fill="#1b1f27">
+          <tspan x="182" dy="0">Produk &amp;</tspan>
+          <tspan x="182" dy="16">berat valid?</tspan>
+        </text>
+
+        <!-- Sistem Row 2 -->
+        <rect x="86" y="374" width="192" height="56" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="182" y="398" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">
+          <tspan x="182" dy="0">Simpan batch dan</tspan>
+          <tspan x="182" dy="17">buat kode RB-...</tspan>
+        </text>
+
+        <polygon points="392,368 458,402 392,436 326,402" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="392" y="398" text-anchor="middle" font-size="13" font-weight="500" fill="#1b1f27">
+          <tspan x="392" dy="0">Kantong</tspan>
+          <tspan x="392" dy="16">&gt; 0?</tspan>
+        </text>
+
+        <!-- Single orange highlight -->
+        <rect x="506" y="374" width="210" height="56" rx="10" fill="#fff1e7" stroke="#ea580c" stroke-width="1.5" />
+        <text x="611" y="398" text-anchor="middle" font-size="13.5" font-weight="600" fill="#b84208">
+          <tspan x="611" dy="0">Tambah stok kantong</tspan>
+          <tspan x="611" dy="17">lewat mutasi "sangrai"</tspan>
+        </text>
+
+        <rect x="768" y="374" width="152" height="56" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="844" y="407" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Commit transaksi</text>
+      </svg>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Laris · Pengembangan Aplikasi</span>
+      <span class="num">7 / 20</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 8: ACTIVITY DIAGRAM - PEMBATALAN TRANSAKSI -->
+  <section class="slide slide-compact">
+    <div class="eyebrow">Alur Proses</div>
+    <h2>Activity diagram: pembatalan transaksi</h2>
+    <p class="subtitle">Mengikuti voidSaleAction (src/app/(app)/transaksi/actions.ts) dan voidSale (src/lib/sales.ts).</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 1152 460" width="1152" height="460" role="img" aria-label="Activity diagram pembatalan transaksi antara Admin dan Sistem">
+        <defs>
+          <marker id="void-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#1b1f27" />
+          </marker>
+        </defs>
+
+        <!-- Swimlane Frame -->
+        <rect x="4" y="4" width="1144" height="452" rx="8" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <rect x="4" y="4" width="42" height="452" fill="#f6f7f9" />
+        <line x1="46" y1="4" x2="46" y2="456" stroke="#1b1f27" stroke-width="1.5" />
+        <line x1="4" y1="132" x2="1148" y2="132" stroke="#1b1f27" stroke-width="1.5" />
+
+        <text x="25" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1f27" transform="rotate(-90 25 68)">Admin</text>
+        <text x="25" y="294" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1f27" transform="rotate(-90 25 294)">Sistem</text>
+
+        <!-- Connectors -->
+        <g fill="none" stroke="#1b1f27" stroke-width="1.5" marker-end="url(#void-arr)">
+          <line x1="95" y1="68" x2="124" y2="68" />
+          <line x1="304" y1="68" x2="342" y2="68" />
+          <!-- Admin -> Sistem S1 -->
+          <polyline points="530,68 810,68 810,234" />
+          <!-- Sistem Row 1 (right to left) -->
+          <line x1="706" y1="264" x2="664" y2="264" />
+          <line x1="530" y1="264" x2="488" y2="264" />
+          <line x1="306" y1="264" x2="266" y2="264" />
+          <!-- Error returns -->
+          <polyline points="596,230 596,173 538,173" />
+          <polyline points="188,228 188,173 336,173" />
+          <line x1="437" y1="152" x2="437" y2="96" />
+          <!-- D2 [ya] -> Sistem Row 2 -->
+          <line x1="188" y1="300" x2="188" y2="366" />
+          <!-- Sistem Row 2 (left to right) -->
+          <line x1="290" y1="396" x2="350" y2="396" />
+          <line x1="584" y1="396" x2="644" y2="396" />
+          <!-- Commit -> Admin A3 -->
+          <polyline points="810,396 990,396 990,96" />
+          <!-- A3 -> Final -->
+          <line x1="1072" y1="68" x2="1095" y2="68" />
+        </g>
+
+        <!-- Guards -->
+        <text x="604" y="210" font-size="13" fill="#4b5362">[tidak]</text>
+        <text x="509" y="254" text-anchor="middle" font-size="13" fill="#4b5362">[ya]</text>
+        <text x="196" y="206" font-size="13" fill="#4b5362">[tidak]</text>
+        <text x="198" y="338" font-size="13" fill="#4b5362">[ya]</text>
+
+        <!-- Start Node -->
+        <circle cx="86" cy="68" r="9" fill="#1b1f27" />
+
+        <!-- Admin Actions -->
+        <rect x="126" y="42" width="178" height="52" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="215" y="73" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Buka detail transaksi</text>
+
+        <rect x="344" y="42" width="186" height="52" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="437" y="73" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Isi alasan pembatalan</text>
+
+        <rect x="908" y="42" width="164" height="52" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="990" y="64" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">
+          <tspan x="990" dy="0">Lihat status "batal"</tspan>
+          <tspan x="990" dy="17">dan stok kembali</tspan>
+        </text>
+
+        <!-- Final Node -->
+        <circle cx="1110" cy="68" r="12" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <circle cx="1110" cy="68" r="7" fill="#1b1f27" />
+
+        <!-- Error Box -->
+        <rect x="338" y="152" width="198" height="42" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="437" y="178" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Tampilkan pesan galat</text>
+
+        <!-- Sistem Row 1 -->
+        <rect x="706" y="236" width="208" height="56" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="810" y="260" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">
+          <tspan x="810" dy="0">Cek peran admin dan</tspan>
+          <tspan x="810" dy="17">validasi alasan (≥ 3 huruf)</tspan>
+        </text>
+
+        <polygon points="596,230 662,264 596,298 530,264" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="596" y="269" text-anchor="middle" font-size="13" font-weight="500" fill="#1b1f27">Alasan valid?</text>
+
+        <rect x="306" y="236" width="180" height="56" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="396" y="260" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">
+          <tspan x="396" dy="0">Kunci baris transaksi</tspan>
+          <tspan x="396" dy="17">dan periksa status</tspan>
+        </text>
+
+        <polygon points="188,228 264,264 188,300 112,264" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="188" y="260" text-anchor="middle" font-size="13" font-weight="500" fill="#1b1f27">
+          <tspan x="188" dy="0">Status masih</tspan>
+          <tspan x="188" dy="16">"lunas"?</tspan>
+        </text>
+
+        <!-- Sistem Row 2 -->
+        <rect x="94" y="368" width="196" height="56" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="192" y="392" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">
+          <tspan x="192" dy="0">Tandai status "batal",</tspan>
+          <tspan x="192" dy="17">catat alasan dan admin</tspan>
+        </text>
+
+        <!-- Single orange highlight -->
+        <rect x="352" y="368" width="232" height="56" rx="10" fill="#fff1e7" stroke="#ea580c" stroke-width="1.5" />
+        <text x="468" y="392" text-anchor="middle" font-size="13.5" font-weight="600" fill="#b84208">
+          <tspan x="468" dy="0">Kembalikan stok produk</tspan>
+          <tspan x="468" dy="17">dilacak lewat mutasi "batal"</tspan>
+        </text>
+
+        <rect x="646" y="368" width="164" height="56" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="728" y="401" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Commit transaksi</text>
+      </svg>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Laris · Pengembangan Aplikasi</span>
+      <span class="num">8 / 20</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 9: ER DIAGRAM -->
+  <section class="slide slide-compact">
+    <div class="eyebrow">Perancangan Basis Data</div>
+    <h2>Entity-relationship diagram</h2>
+    <p class="subtitle">Delapan tabel dan dua belas foreign key sesuai src/db/schema.ts (notasi crow's-foot; daftar kolom lengkap pada slide berikutnya).</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 1152 500" width="1152" height="500" role="img" aria-label="Diagram ER delapan tabel basis data Laris dengan notasi crow's-foot">
+        <!-- Orthogonal Relationship Lines -->
+        <g fill="none" stroke="#1b1f27" stroke-width="1.5">
+          <!-- 1. users (117,214) -> sessions (117,124) -->
+          <line x1="117" y1="214" x2="117" y2="124" />
+          <!-- 2. users (222,238) -> sales (288,72) [user_id] -->
+          <polyline points="222,238 244,238 244,72 288,72" />
+          <!-- 3. users (222,268) -> sales (288,166) [voided_by, optional] -->
+          <polyline points="222,268 258,268 258,166 288,166" stroke-dasharray="5,3" />
+          <!-- 4. users (222,336) -> stock_movements (288,336) [user_id] -->
+          <line x1="222" y1="336" x2="288" y2="336" />
+          <!-- 5. users (117,368) -> roast_batches (729,452) [user_id] -->
+          <polyline points="117,368 117,484 729,484 729,452" />
+          <!-- 6. sales (530,72) -> sale_items (598,72) [sale_id] -->
+          <line x1="530" y1="72" x2="598" y2="72" />
+          <!-- 7. sales (398,202) -> stock_movements (398,264) [sale_id, optional] -->
+          <line x1="398" y1="202" x2="398" y2="264" stroke-dasharray="5,3" />
+          <!-- 8. categories (1028,124) -> products (1028,182) [category_id] -->
+          <line x1="1028" y1="124" x2="1028" y2="182" />
+          <!-- 9. products (900,206) -> sale_items (746,162) [product_id] -->
+          <polyline points="900,206 746,206 746,162" />
+          <!-- 10. products (900,234) -> stock_movements (492,264) [product_id] -->
+          <polyline points="900,234 492,234 492,264" />
+          <!-- 11. products (900,344) -> roast_batches (846,344) [product_id] -->
+          <line x1="900" y1="344" x2="846" y2="344" />
+          <!-- 12. roast_batches (612,376) -> stock_movements (536,376) [roast_batch_id, optional] -->
+          <line x1="612" y1="376" x2="536" y2="376" stroke-dasharray="5,3" />
+        </g>
+
+        <!-- Crow's-Foot Cardinality Marks -->
+        <g stroke="#1b1f27" stroke-width="1.5" fill="#ffffff">
+          <!-- 1. users (||) to sessions (o<) -->
+          <line x1="111" y1="207" x2="123" y2="207" />
+          <line x1="111" y1="202" x2="123" y2="202" />
+          <line x1="117" y1="134" x2="111" y2="124" />
+          <line x1="117" y1="134" x2="123" y2="124" />
+          <circle cx="117" cy="139" r="4" />
+
+          <!-- 2. users (||) to sales (o<) [user_id] -->
+          <line x1="228" y1="232" x2="228" y2="244" />
+          <line x1="233" y1="232" x2="233" y2="244" />
+          <line x1="278" y1="72" x2="288" y2="66" />
+          <line x1="278" y1="72" x2="288" y2="78" />
+          <circle cx="273" cy="72" r="4" />
+
+          <!-- 3. users (o|) to sales (o<) [voided_by] -->
+          <line x1="229" y1="262" x2="229" y2="274" />
+          <circle cx="238" cy="268" r="4" />
+          <line x1="278" y1="166" x2="288" y2="160" />
+          <line x1="278" y1="166" x2="288" y2="172" />
+          <circle cx="273" cy="166" r="4" />
+
+          <!-- 4. users (||) to stock_movements (o<) -->
+          <line x1="229" y1="330" x2="229" y2="342" />
+          <line x1="234" y1="330" x2="234" y2="342" />
+          <line x1="278" y1="336" x2="288" y2="330" />
+          <line x1="278" y1="336" x2="288" y2="342" />
+          <circle cx="273" cy="336" r="4" />
+
+          <!-- 5. users (||) to roast_batches (o<) -->
+          <line x1="111" y1="375" x2="123" y2="375" />
+          <line x1="111" y1="380" x2="123" y2="380" />
+          <line x1="729" y1="462" x2="723" y2="452" />
+          <line x1="729" y1="462" x2="735" y2="452" />
+          <circle cx="729" cy="467" r="4" />
+
+          <!-- 6. sales (||) to sale_items (|<) -->
+          <line x1="537" y1="66" x2="537" y2="78" />
+          <line x1="542" y1="66" x2="542" y2="78" />
+          <line x1="588" y1="72" x2="598" y2="66" />
+          <line x1="588" y1="72" x2="598" y2="78" />
+          <line x1="586" y1="66" x2="586" y2="78" />
+
+          <!-- 7. sales (o|) to stock_movements (o<) -->
+          <line x1="392" y1="209" x2="404" y2="209" />
+          <circle cx="398" cy="218" r="4" />
+          <line x1="398" y1="254" x2="392" y2="264" />
+          <line x1="398" y1="254" x2="404" y2="264" />
+          <circle cx="398" cy="249" r="4" />
+
+          <!-- 8. categories (||) to products (o<) -->
+          <line x1="1022" y1="131" x2="1034" y2="131" />
+          <line x1="1022" y1="136" x2="1034" y2="136" />
+          <line x1="1028" y1="172" x2="1022" y2="182" />
+          <line x1="1028" y1="172" x2="1034" y2="182" />
+          <circle cx="1028" cy="167" r="4" />
+
+          <!-- 9. products (||) to sale_items (o<) -->
+          <line x1="893" y1="200" x2="893" y2="212" />
+          <line x1="888" y1="200" x2="888" y2="212" />
+          <line x1="746" y1="172" x2="740" y2="162" />
+          <line x1="746" y1="172" x2="752" y2="162" />
+          <circle cx="746" cy="177" r="4" />
+
+          <!-- 10. products (||) to stock_movements (o<) -->
+          <line x1="893" y1="228" x2="893" y2="240" />
+          <line x1="888" y1="228" x2="888" y2="240" />
+          <line x1="492" y1="254" x2="486" y2="264" />
+          <line x1="492" y1="254" x2="498" y2="264" />
+          <circle cx="492" cy="249" r="4" />
+
+          <!-- 11. products (||) to roast_batches (o<) -->
+          <line x1="893" y1="338" x2="893" y2="350" />
+          <line x1="888" y1="338" x2="888" y2="350" />
+          <line x1="856" y1="344" x2="846" y2="338" />
+          <line x1="856" y1="344" x2="846" y2="350" />
+          <circle cx="861" cy="344" r="4" />
+
+          <!-- 12. roast_batches (o|) to stock_movements (o<) -->
+          <line x1="605" y1="370" x2="605" y2="382" />
+          <circle cx="596" cy="376" r="4" />
+          <line x1="546" y1="376" x2="536" y2="370" />
+          <line x1="546" y1="376" x2="536" y2="382" />
+          <circle cx="551" cy="376" r="4" />
+        </g>
+
+        <!-- Entity 1: sessions -->
+        <g>
+          <rect x="12" y="10" width="210" height="114" rx="6" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+          <path d="M12 16 Q12 10 18 10 H216 Q222 10 222 16 V38 H12 Z" fill="#f6f7f9" stroke="#1b1f27" stroke-width="1.5" />
+          <text x="22" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="700" fill="#1b1f27">sessions</text>
+          <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#1b1f27">
+            <text x="22" y="57"><tspan font-weight="700">PK</tspan> id <tspan fill="#7b8494">char(64)</tspan></text>
+            <text x="22" y="76"><tspan font-weight="700" fill="#b84208">FK</tspan> user_id <tspan fill="#7b8494">int</tspan></text>
+            <text x="22" y="95">expires_at <tspan fill="#7b8494">ts</tspan></text>
+            <text x="22" y="114">created_at <tspan fill="#7b8494">ts</tspan></text>
+          </g>
+        </g>
+
+        <!-- Entity 2: users -->
+        <g>
+          <rect x="12" y="214" width="210" height="154" rx="6" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+          <path d="M12 220 Q12 214 18 214 H216 Q222 214 222 220 V242 H12 Z" fill="#f6f7f9" stroke="#1b1f27" stroke-width="1.5" />
+          <text x="22" y="233" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="700" fill="#1b1f27">users</text>
+          <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#1b1f27">
+            <text x="22" y="261"><tspan font-weight="700">PK</tspan> id <tspan fill="#7b8494">int</tspan></text>
+            <text x="22" y="280">name <tspan fill="#7b8494">varchar(80)</tspan></text>
+            <text x="22" y="299">username <tspan fill="#7b8494">varchar</tspan></text>
+            <text x="22" y="318">password_hash <tspan fill="#7b8494">varchar</tspan></text>
+            <text x="22" y="337">role <tspan fill="#7b8494">enum</tspan></text>
+            <text x="22" y="356">active <tspan fill="#7b8494">boolean</tspan></text>
+          </g>
+        </g>
+
+        <!-- Entity 3: sales -->
+        <g>
+          <rect x="288" y="10" width="242" height="192" rx="6" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+          <path d="M288 16 Q288 10 294 10 H524 Q530 10 530 16 V38 H288 Z" fill="#f6f7f9" stroke="#1b1f27" stroke-width="1.5" />
+          <text x="298" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="700" fill="#1b1f27">sales</text>
+          <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#1b1f27">
+            <text x="298" y="57"><tspan font-weight="700">PK</tspan> id <tspan fill="#7b8494">int</tspan></text>
+            <text x="298" y="76"><tspan font-weight="700" fill="#b84208">FK</tspan> user_id <tspan fill="#7b8494">int</tspan></text>
+            <text x="298" y="95">invoice_no <tspan fill="#7b8494">varchar</tspan></text>
+            <text x="298" y="114">total, paid <tspan fill="#7b8494">int</tspan></text>
+            <text x="298" y="133">payment_method <tspan fill="#7b8494">enum</tspan></text>
+            <text x="298" y="152">status <tspan fill="#7b8494">enum</tspan></text>
+            <text x="298" y="171"><tspan font-weight="700" fill="#b84208">FK</tspan> voided_by <tspan fill="#7b8494">int?</tspan></text>
+            <text x="298" y="190">created_at <tspan fill="#7b8494">ts</tspan></text>
+          </g>
+        </g>
+
+        <!-- Entity 4: sale_items -->
+        <g>
+          <rect x="598" y="10" width="226" height="152" rx="6" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+          <path d="M598 16 Q598 10 604 10 H818 Q824 10 824 16 V38 H598 Z" fill="#f6f7f9" stroke="#1b1f27" stroke-width="1.5" />
+          <text x="608" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="700" fill="#1b1f27">sale_items</text>
+          <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#1b1f27">
+            <text x="608" y="57"><tspan font-weight="700">PK</tspan> id <tspan fill="#7b8494">int</tspan></text>
+            <text x="608" y="76"><tspan font-weight="700" fill="#b84208">FK</tspan> sale_id <tspan fill="#7b8494">int</tspan></text>
+            <text x="608" y="95"><tspan font-weight="700" fill="#b84208">FK</tspan> product_id <tspan fill="#7b8494">int</tspan></text>
+            <text x="608" y="114">name <tspan fill="#7b8494">varchar(100)</tspan></text>
+            <text x="608" y="133">price, qty <tspan fill="#7b8494">int</tspan></text>
+            <text x="608" y="152">subtotal <tspan fill="#7b8494">int</tspan></text>
+          </g>
+        </g>
+
+        <!-- Entity 5: categories -->
+        <g>
+          <rect x="916" y="10" width="224" height="114" rx="6" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+          <path d="M916 16 Q916 10 922 10 H1134 Q1140 10 1140 16 V38 H916 Z" fill="#f6f7f9" stroke="#1b1f27" stroke-width="1.5" />
+          <text x="926" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="700" fill="#1b1f27">categories</text>
+          <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#1b1f27">
+            <text x="926" y="57"><tspan font-weight="700">PK</tspan> id <tspan fill="#7b8494">int</tspan></text>
+            <text x="926" y="76">name <tspan fill="#7b8494">varchar(60)</tspan></text>
+            <text x="926" y="95">kind <tspan fill="#7b8494">enum</tspan></text>
+            <text x="926" y="114">sort <tspan fill="#7b8494">int</tspan></text>
+          </g>
+        </g>
+
+        <!-- Entity 6: products -->
+        <g>
+          <rect x="900" y="182" width="240" height="212" rx="6" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+          <path d="M900 188 Q900 182 906 182 H1134 Q1140 182 1140 188 V210 H900 Z" fill="#f6f7f9" stroke="#1b1f27" stroke-width="1.5" />
+          <text x="910" y="201" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="700" fill="#1b1f27">products</text>
+          <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#1b1f27">
+            <text x="910" y="229"><tspan font-weight="700">PK</tspan> id <tspan fill="#7b8494">int</tspan></text>
+            <text x="910" y="248">sku <tspan fill="#7b8494">varchar(24)</tspan></text>
+            <text x="910" y="267">name <tspan fill="#7b8494">varchar(100)</tspan></text>
+            <text x="910" y="286"><tspan font-weight="700" fill="#b84208">FK</tspan> category_id <tspan fill="#7b8494">int</tspan></text>
+            <text x="910" y="305">price <tspan fill="#7b8494">int</tspan></text>
+            <text x="910" y="324">track_stock <tspan fill="#7b8494">bool</tspan></text>
+            <text x="910" y="343">stock <tspan fill="#7b8494">int</tspan></text>
+            <text x="910" y="362">low_stock_at <tspan fill="#7b8494">int</tspan></text>
+            <text x="910" y="381">active <tspan fill="#7b8494">boolean</tspan></text>
+          </g>
+        </g>
+
+        <!-- Entity 7: roast_batches -->
+        <g>
+          <rect x="612" y="278" width="234" height="174" rx="6" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+          <path d="M612 284 Q612 278 618 278 H840 Q846 278 846 284 V306 H612 Z" fill="#f6f7f9" stroke="#1b1f27" stroke-width="1.5" />
+          <text x="622" y="297" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="700" fill="#1b1f27">roast_batches</text>
+          <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#1b1f27">
+            <text x="622" y="325"><tspan font-weight="700">PK</tspan> id <tspan fill="#7b8494">int</tspan></text>
+            <text x="622" y="344">code <tspan fill="#7b8494">varchar(24)</tspan></text>
+            <text x="622" y="363"><tspan font-weight="700" fill="#b84208">FK</tspan> product_id <tspan fill="#7b8494">int</tspan></text>
+            <text x="622" y="382"><tspan font-weight="700" fill="#b84208">FK</tspan> user_id <tspan fill="#7b8494">int</tspan></text>
+            <text x="622" y="401">green_weight_gram <tspan fill="#7b8494">int</tspan></text>
+            <text x="622" y="420">roasted_weight_gram <tspan fill="#7b8494">int</tspan></text>
+            <text x="622" y="439">bags_produced <tspan fill="#7b8494">int</tspan></text>
+          </g>
+        </g>
+
+        <!-- Entity 8: stock_movements (single orange highlight) -->
+        <g>
+          <rect x="288" y="264" width="248" height="188" rx="6" fill="#ffffff" stroke="#ea580c" stroke-width="1.5" />
+          <path d="M288 270 Q288 264 294 264 H530 Q536 264 536 270 V292 H288 Z" fill="#fff1e7" stroke="#ea580c" stroke-width="1.5" />
+          <text x="298" y="283" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="700" fill="#b84208">stock_movements</text>
+          <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#1b1f27">
+            <text x="298" y="311"><tspan font-weight="700">PK</tspan> id <tspan fill="#7b8494">int</tspan></text>
+            <text x="298" y="330"><tspan font-weight="700" fill="#b84208">FK</tspan> product_id <tspan fill="#7b8494">int</tspan></text>
+            <text x="298" y="349">type <tspan fill="#7b8494">enum</tspan></text>
+            <text x="298" y="368">qty, stock_after <tspan fill="#7b8494">int</tspan></text>
+            <text x="298" y="387"><tspan font-weight="700" fill="#b84208">FK</tspan> sale_id <tspan fill="#7b8494">int?</tspan></text>
+            <text x="298" y="406"><tspan font-weight="700" fill="#b84208">FK</tspan> roast_batch_id <tspan fill="#7b8494">int?</tspan></text>
+            <text x="298" y="425"><tspan font-weight="700" fill="#b84208">FK</tspan> user_id <tspan fill="#7b8494">int</tspan></text>
+            <text x="298" y="444">created_at <tspan fill="#7b8494">ts</tspan></text>
+          </g>
+        </g>
+
+        <!-- Compact Legend (bottom right) -->
+        <g transform="translate(888, 412)">
+          <rect x="0" y="0" width="252" height="80" rx="6" fill="#f6f7f9" stroke="#e8eaee" stroke-width="1.5" />
+          <text x="14" y="24" font-size="13" fill="#4b5362"><tspan font-weight="700" fill="#1b1f27">||</tspan> tepat satu &nbsp;&nbsp; <tspan font-weight="700" fill="#1b1f27">o|</tspan> opsional (0..1)</text>
+          <text x="14" y="46" font-size="13" fill="#4b5362"><tspan font-weight="700" fill="#1b1f27">o&lt;</tspan> nol/banyak &nbsp; <tspan font-weight="700" fill="#1b1f27">|&lt;</tspan> satu/banyak</text>
+          <text x="14" y="68" font-size="13" fill="#4b5362">Garis putus-putus: FK opsional (?)</text>
+        </g>
+      </svg>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Laris · Pengembangan Aplikasi</span>
+      <span class="num">9 / 20</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 10: KAMUS DATA -->
+  <section class="slide slide-compact">
+    <div class="eyebrow">Perancangan Basis Data</div>
+    <h2>Kamus data</h2>
+
+    <table class="dict-table">
+      <thead>
+        <tr>
+          <th style="width: 165px;">Tabel</th>
+          <th style="width: 225px;">Kunci (PK / FK)</th>
+          <th>Seluruh kolom dan tipe (src/db/schema.ts)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="tbl-name">users</td>
+          <td>PK <span class="mono">id</span></td>
+          <td class="col-list">id int, name varchar(80), username varchar(40) UQ, password_hash varchar(200), role enum(admin, kasir), active boolean, created_at timestamp</td>
+        </tr>
+        <tr>
+          <td class="tbl-name">sessions</td>
+          <td>PK <span class="mono">id</span>; FK <span class="mono">user_id</span> → users</td>
+          <td class="col-list">id char(64), user_id int (on delete cascade), expires_at timestamp, created_at timestamp</td>
+        </tr>
+        <tr>
+          <td class="tbl-name">categories</td>
+          <td>PK <span class="mono">id</span></td>
+          <td class="col-list">id int, name varchar(60) UQ, kind enum(minuman, biji, lainnya), sort int</td>
+        </tr>
+        <tr>
+          <td class="tbl-name">products</td>
+          <td>PK <span class="mono">id</span>; FK <span class="mono">category_id</span> → categories</td>
+          <td class="col-list">id int, sku varchar(24) UQ, name varchar(100), category_id int, price int, track_stock boolean, stock int, low_stock_at int, description varchar(255)?, origin varchar(80)?, process varchar(40)?, roast_level enum?, tasting_notes varchar(120)?, weight_gram int?, active boolean, created_at timestamp</td>
+        </tr>
+        <tr>
+          <td class="tbl-name">roast_batches</td>
+          <td>PK <span class="mono">id</span>; FK <span class="mono">product_id</span>, <span class="mono">user_id</span></td>
+          <td class="col-list">id int, code varchar(24) UQ, product_id int, green_bean varchar(100), roast_date date, roast_level enum(light, medium, medium-dark, dark), green_weight_gram int, roasted_weight_gram int, bags_produced int, notes varchar(255)?, user_id int, created_at timestamp</td>
+        </tr>
+        <tr>
+          <td class="tbl-name">sales</td>
+          <td>PK <span class="mono">id</span>; FK <span class="mono">user_id</span>, <span class="mono">voided_by</span>? → users</td>
+          <td class="col-list">id int, invoice_no varchar(24)? UQ, user_id int, customer_name varchar(60)?, order_type enum(dine_in, takeaway), subtotal int, discount int, total int, payment_method enum(tunai, qris, debit), paid int, change_due int, status enum(lunas, batal), void_reason varchar(160)?, voided_by int?, voided_at timestamp?, created_at timestamp</td>
+        </tr>
+        <tr>
+          <td class="tbl-name">sale_items</td>
+          <td>PK <span class="mono">id</span>; FK <span class="mono">sale_id</span>, <span class="mono">product_id</span></td>
+          <td class="col-list">id int, sale_id int (on delete cascade), product_id int, name varchar(100), price int, qty int, note varchar(120)?, subtotal int</td>
+        </tr>
+        <tr>
+          <td class="tbl-name">stock_movements</td>
+          <td>PK <span class="mono">id</span>; FK <span class="mono">product_id</span>, <span class="mono">user_id</span>, <span class="mono">sale_id</span>?, <span class="mono">roast_batch_id</span>?</td>
+          <td class="col-list">id int, product_id int, type enum(masuk, keluar, opname, penjualan, sangrai, batal), qty int, stock_after int, note varchar(160)?, sale_id int? (set null), roast_batch_id int? (set null), user_id int, created_at timestamp</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="dict-note">Keterangan: tanda (?) berarti kolom boleh kosong (nullable), UQ berarti unik, nilai uang disimpan dalam rupiah bulat (int), dan waktu disimpan dalam UTC.</p>
+
+    <footer class="slide-footer">
+      <span>Laris · Pengembangan Aplikasi</span>
+      <span class="num">10 / 20</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 11: ARSITEKTUR DAN DEPLOYMENT -->
+  <section class="slide">
+    <div class="eyebrow">Infrastruktur</div>
+    <h2>Arsitektur dan deployment</h2>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 1152 380" width="1152" height="380" role="img" aria-label="Diagram arsitektur deployment Laris dari Browser hingga kontainer MySQL">
+        <defs>
+          <marker id="arch-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#1b1f27" />
+          </marker>
+        </defs>
+
+        <!-- Server Outer Container -->
+        <rect x="412" y="16" width="728" height="348" rx="12" fill="#f6f7f9" stroke="#7b8494" stroke-width="1.5" stroke-dasharray="6,4" />
+        <text x="434" y="45" font-size="14" font-weight="700" fill="#1b1f27">Server: Oracle Cloud, Ubuntu, arm64</text>
+
+        <!-- Docker Compose Stack Grouping (single orange highlight) -->
+        <rect x="652" y="68" width="466" height="274" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="1.5" />
+        <rect x="672" y="80" width="178" height="26" rx="6" fill="#fff1e7" />
+        <text x="761" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#b84208">Docker Compose stack</text>
+
+        <!-- Arrows -->
+        <g fill="none" stroke="#1b1f27" stroke-width="1.5" marker-end="url(#arch-arr)">
+          <line x1="158" y1="186" x2="200" y2="186" />
+          <line x1="366" y1="186" x2="434" y2="186" />
+          <line x1="614" y1="186" x2="674" y2="186" />
+          <line x1="862" y1="186" x2="908" y2="186" />
+        </g>
+
+        <!-- Connector to Volume -->
+        <line x1="1002" y1="248" x2="1002" y2="278" stroke="#1b1f27" stroke-width="1.5" />
+
+        <!-- Arrow Labels -->
+        <text x="179" y="175" text-anchor="middle" font-size="13" fill="#4b5362">HTTPS</text>
+        <text x="400" y="175" text-anchor="middle" font-size="13" fill="#4b5362">TLS</text>
+        <text x="644" y="175" text-anchor="middle" font-size="13" fill="#4b5362">HTTP</text>
+        <text x="885" y="175" text-anchor="middle" font-size="13" fill="#4b5362">3306</text>
+
+        <!-- Box 1: Browser -->
+        <rect x="12" y="128" width="146" height="116" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="85" y="164" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1f27">Browser</text>
+        <text x="85" y="189" text-anchor="middle" font-size="13.5" fill="#4b5362">Kasir &amp; Admin</text>
+        <text x="85" y="210" text-anchor="middle" font-size="13" fill="#7b8494">Desktop &amp; seluler</text>
+
+        <!-- Box 2: Cloudflare -->
+        <rect x="202" y="128" width="164" height="116" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="284" y="164" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1f27">Cloudflare</text>
+        <text x="284" y="189" text-anchor="middle" font-size="13.5" fill="#4b5362">DNS, TLS, proxy</text>
+        <text x="284" y="210" text-anchor="middle" font-size="13" fill="#7b8494">laris.mrramdn.com</text>
+
+        <!-- Box 3: nginx -->
+        <rect x="436" y="128" width="178" height="116" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="525" y="162" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1f27">nginx</text>
+        <text x="525" y="186" text-anchor="middle" font-size="13.5" fill="#4b5362">TLS &amp; reverse proxy</text>
+        <text x="525" y="207" text-anchor="middle" font-size="13" fill="#4b5362">Rate limit POST /login</text>
+
+        <!-- Box 4: Container web -->
+        <rect x="676" y="124" width="186" height="124" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="769" y="156" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1f27">Kontainer "web"</text>
+        <text x="769" y="180" text-anchor="middle" font-size="13.5" fill="#4b5362">Next.js standalone</text>
+        <text x="769" y="202" text-anchor="middle" font-size="13" fill="#4b5362">127.0.0.1:3480</text>
+        <text x="769" y="224" text-anchor="middle" font-size="13" fill="#7b8494">GET /api/health</text>
+
+        <!-- Startup caption under web -->
+        <text x="769" y="294" text-anchor="middle" font-size="13" fill="#4b5362">Saat menyala:</text>
+        <text x="769" y="313" text-anchor="middle" font-size="13" fill="#7b8494">migrate.mjs → server.js</text>
+
+        <!-- Box 5: Container db -->
+        <rect x="910" y="124" width="184" height="124" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="1002" y="156" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1f27">Kontainer "db"</text>
+        <text x="1002" y="180" text-anchor="middle" font-size="13.5" fill="#4b5362">MySQL 8.4</text>
+        <text x="1002" y="202" text-anchor="middle" font-size="13" fill="#4b5362">Jaringan internal</text>
+        <text x="1002" y="224" text-anchor="middle" font-size="13" fill="#7b8494">Tanpa port keluar</text>
+
+        <!-- Volume box -->
+        <rect x="928" y="278" width="148" height="44" rx="8" fill="#f6f7f9" stroke="#1b1f27" stroke-width="1.5" />
+        <text x="1002" y="305" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Volume: db-data</text>
+      </svg>
+    </div>
+
+    <div class="release-note">
+      <strong>Proses rilis:</strong> Image aplikasi dibangun dari Dockerfile (Next.js standalone), migrasi SQL dan pengisian data contoh dijalankan otomatis saat kontainer menyala melalui dist/migrate.mjs, lalu server dijalankan.
+    </div>
+
+    <footer class="slide-footer">
+      <span>Laris · Pengembangan Aplikasi</span>
+      <span class="num">11 / 20</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 12: TEKNOLOGI -->
+  <section class="slide">
+    <div class="eyebrow">Tumpukan Teknologi</div>
+    <h2>Teknologi yang digunakan</h2>
+
+    <table class="tech-table" style="margin-top: 8px;">
+      <thead>
+        <tr>
+          <th>Lapisan</th>
+          <th>Teknologi</th>
+          <th>Alasan pemilihan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="tech-layer">Aplikasi web</td>
+          <td class="tech-stack">Next.js 16 + React 19</td>
+          <td class="muted">Menyatukan tampilan dan logika server melalui Server Components dan Server Actions tanpa API terpisah.</td>
+        </tr>
+        <tr>
+          <td class="tech-layer">Bahasa</td>
+          <td class="tech-stack">TypeScript</td>
+          <td class="muted">Menjaga kesesuaian tipe data dari skema database sampai komponen antarmuka.</td>
+        </tr>
+        <tr>
+          <td class="tech-layer">Database &amp; ORM</td>
+          <td class="tech-stack">MySQL 8.4 + Drizzle ORM</td>
+          <td class="muted">Mendukung transaksi, penguncian baris produk, serta skema dan migrasi SQL yang terstruktur.</td>
+        </tr>
+        <tr>
+          <td class="tech-layer">Tampilan</td>
+          <td class="tech-stack">Tailwind CSS 4</td>
+          <td class="muted">Token warna, jarak, dan tipografi terpusat di globals.css untuk antarmuka yang seragam.</td>
+        </tr>
+        <tr>
+          <td class="tech-layer">Kontainer</td>
+          <td class="tech-stack">Docker Compose</td>
+          <td class="muted">Menjalankan aplikasi dan database dalam satu stack yang konsisten antara laptop dan server.</td>
+        </tr>
+        <tr>
+          <td class="tech-layer">Jaringan</td>
+          <td class="tech-stack">nginx + Cloudflare</td>
+          <td class="muted">Menangani DNS, TLS, penerusan ke aplikasi lokal, serta pembatasan percobaan masuk pada /login.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer class="slide-footer">
+      <span>Laris · Pengembangan Aplikasi</span>
+      <span class="num">12 / 20</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 13: PROTOTIPE 1 (LOGIN & KASIR) -->
+  <section class="slide">
+    <div class="eyebrow">Prototipe Aplikasi</div>
+    <h2>Halaman masuk dan layar kasir</h2>
+
+    <div class="proto-grid">
+      <figure class="proto-card">
+        <div class="proto-frame">
+          <img src="img/login.png" alt="Halaman masuk aplikasi Laris dengan tombol akun demo admin dan kasir" />
+        </div>
+        <figcaption class="proto-caption">Halaman masuk menyediakan autentikasi pengguna beserta pintasan akun demo admin dan kasir.</figcaption>
+      </figure>
+
+      <figure class="proto-card">
+        <div class="proto-frame">
+          <img src="img/kasir.png" alt="Layar kasir Laris berisi pencarian produk, filter kategori, dan keranjang belanja" />
+        </div>
+        <figcaption class="proto-caption">Layar kasir untuk mencari produk berdasarkan nama, SKU, atau asal biji, lalu menyusun keranjang.</figcaption>
+      </figure>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Laris · Pengembangan Aplikasi</span>
+      <span class="num">13 / 20</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 14: PROTOTIPE 2 (BAYAR & STRUK) -->
+  <section class="slide">
+    <div class="eyebrow">Prototipe Aplikasi</div>
+    <h2>Pembayaran dan struk transaksi</h2>
+
+    <div class="proto-grid">
+      <figure class="proto-card">
+        <div class="proto-frame">
+          <img src="img/bayar.png" alt="Dialog pembayaran Laris dengan pilihan metode tunai, QRIS, dan debit" />
+        </div>
+        <figcaption class="proto-caption">Pembayaran mendukung tunai dengan perhitungan kembalian otomatis, QRIS, dan debit.</figcaption>
+      </figure>
+
+      <figure class="proto-card">
+        <div class="proto-frame">
+          <img src="img/struk.png" alt="Tampilan struk transaksi Laris siap cetak ukuran kertas thermal 80 mm" />
+        </div>
+        <figcaption class="proto-caption">Struk menampilkan nomor invoice, rincian item, catatan pesanan, dan siap cetak selebar 80 mm.</figcaption>
+      </figure>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Laris · Pengembangan Aplikasi</span>
+      <span class="num">14 / 20</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 15: PROTOTIPE 3 (DASHBOARD & TRANSAKSI) -->
+  <section class="slide">
+    <div class="eyebrow">Prototipe Aplikasi</div>
+    <h2>Dashboard dan riwayat transaksi</h2>
+
+    <div class="proto-grid">
+      <figure class="proto-card">
+        <div class="proto-frame">
+          <img src="img/dashboard.png" alt="Dashboard admin Laris menampilkan ringkasan pendapatan, grafik 14 hari, produk terlaris, dan stok menipis" />
+        </div>
+        <figcaption class="proto-caption">Dashboard menyajikan omzet harian, grafik 14 hari, produk terlaris, metode bayar, dan stok menipis.</figcaption>
+      </figure>
+
+      <figure class="proto-card">
+        <div class="proto-frame">
+          <img src="img/transaksi.png" alt="Halaman riwayat transaksi Laris dengan filter tanggal, status, dan aksi pembatalan" />
+        </div>
+        <figcaption class="proto-caption">Riwayat transaksi menyediakan filter tanggal, status, metode bayar, cetak ulang, dan pembatalan oleh admin.</figcaption>
+      </figure>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Laris · Pengembangan Aplikasi</span>
+      <span class="num">15 / 20</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 16: PROTOTIPE 4 (PRODUK & STOK) -->
+  <section class="slide">
+    <div class="eyebrow">Prototipe Aplikasi</div>
+    <h2>Katalog produk dan pengelolaan stok</h2>
+
+    <div class="proto-grid">
+      <figure class="proto-card">
+        <div class="proto-frame">
+          <img src="img/produk.png" alt="Halaman pengelolaan produk dan kategori Laris termasuk atribut biji kopi" />
+        </div>
+        <figcaption class="proto-caption">Menu Produk mengelola katalog, kategori, harga, pelacakan stok, serta atribut biji kopi.</figcaption>
+      </figure>
+
+      <figure class="proto-card">
+        <div class="proto-frame">
+          <img src="img/stok.png" alt="Halaman stok Laris untuk barang masuk, keluar, opname, dan riwayat mutasi" />
+        </div>
+        <figcaption class="proto-caption">Menu Stok mencatat barang masuk, barang keluar, stok opname, serta riwayat mutasi stok.</figcaption>
+      </figure>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Laris · Pengembangan Aplikasi</span>
+      <span class="num">16 / 20</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 17: PROTOTIPE 5 (SANGRAI & MOBILE) -->
+  <section class="slide">
+    <div class="eyebrow">Prototipe Aplikasi</div>
+    <h2>Batch sangrai dan tampilan seluler</h2>
+
+    <div class="proto-grid desktop-mobile">
+      <figure class="proto-card">
+        <div class="proto-frame">
+          <img src="img/sangrai.png" alt="Halaman pencatatan batch sangrai Laris dengan berat mentah, berat matang, susut, dan kantong" />
+        </div>
+        <figcaption class="proto-caption">Menu Sangrai mencatat berat mentah, berat matang, persentase susut, dan langsung menambah stok kantong.</figcaption>
+      </figure>
+
+      <figure class="proto-card">
+        <div class="proto-frame">
+          <img src="img/kasir-mobile.png" alt="Tampilan layar kasir Laris pada perangkat seluler" />
+        </div>
+        <figcaption class="proto-caption">Layar kasir menyesuaikan tata letak pada layar ponsel.</figcaption>
+      </figure>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Laris · Pengembangan Aplikasi</span>
+      <span class="num">17 / 20</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 18: ATURAN YANG DIJAGA SISTEM -->
+  <section class="slide">
+    <div class="eyebrow">Keandalan dan Keamanan</div>
+    <h2>Aturan yang dijaga sistem</h2>
+
+    <div class="rules-grid">
+      <div class="rule-card">
+        <span class="rule-idx">01</span>
+        <h3>Harga dan nama dari database</h3>
+        <p>Saat penjualan disimpan, server membaca harga dan nama produk langsung dari database, bukan dari browser, lalu menyalinnya ke tabel item transaksi.</p>
+      </div>
+
+      <div class="rule-card">
+        <span class="rule-idx">02</span>
+        <h3>Satu pintu perubahan stok</h3>
+        <p>Semua perubahan stok melewati fungsi moveStock dengan kunci baris produk, menolak stok minus, dan menulis catatan mutasi dalam transaksi yang sama.</p>
+      </div>
+
+      <div class="rule-card">
+        <span class="rule-idx">03</span>
+        <h3>Pemeriksaan peran di server</h3>
+        <p>Setiap halaman dan aksi admin memeriksa peran pengguna di sisi server. Akun admin terakhir tidak dapat dinonaktifkan atau diturunkan menjadi kasir.</p>
+      </div>
+
+      <div class="rule-card">
+        <span class="rule-idx">04</span>
+        <h3>Hash kata sandi dan sesi</h3>
+        <p>Kata sandi disimpan sebagai hash scrypt. Sesi memakai token acak pada cookie HttpOnly yang disimpan sebagai hash SHA-256 di tabel sessions.</p>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Laris · Pengembangan Aplikasi</span>
+      <span class="num">18 / 20</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 19: DEMO LANGSUNG -->
+  <section class="slide">
+    <div class="eyebrow">Pengujian Langsung</div>
+    <h2>Demo langsung</h2>
+
+    <div class="demo-url-bar">
+      <a class="demo-url" href="https://laris.mrramdn.com">https://laris.mrramdn.com</a>
+      <span class="demo-badge">Aktif dengan data contoh</span>
+    </div>
+
+    <div class="demo-layout">
+      <div>
+        <h3>Akun pengujian</h3>
+        <table class="demo-table">
+          <thead>
+            <tr>
+              <th>Peran</th>
+              <th>Pengguna</th>
+              <th>Kata sandi</th>
+              <th>Akses</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Admin</strong></td>
+              <td>admin</td>
+              <td>laris123</td>
+              <td class="muted">Semua menu</td>
+            </tr>
+            <tr>
+              <td><strong>Kasir</strong></td>
+              <td>kasir</td>
+              <td>laris123</td>
+              <td class="muted">Kasir, Transaksi</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h3>Urutan skenario demo</h3>
+        <ol class="demo-steps">
+          <li><span class="step-badge">1</span><span>Masuk sebagai kasir dan buat satu penjualan tunai.</span></li>
+          <li><span class="step-badge">2</span><span>Periksa stok produk yang terjual berkurang pada menu Stok.</span></li>
+          <li><span class="step-badge">3</span><span>Masuk sebagai admin dan catat satu batch sangrai baru.</span></li>
+          <li><span class="step-badge">4</span><span>Batalkan satu transaksi pada menu Transaksi dan lihat stok kembali.</span></li>
+          <li><span class="step-badge">5</span><span>Buka Dashboard untuk melihat ringkasan omzet dan grafik harian.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Laris · Pengembangan Aplikasi</span>
+      <span class="num">19 / 20</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 20: PENUTUP -->
+  <section class="slide slide-closing">
+    <div>
+      <div class="eyebrow">Kesimpulan</div>
+      <h2>Penutup</h2>
+
+      <div class="closing-points">
+        <div class="closing-point">
+          <span class="list-num">01</span>
+          <span>Laris menyatukan pencatatan kasir, batch sangrai, dan pemantauan stok dalam satu aplikasi web yang terhubung.</span>
+        </div>
+        <div class="closing-point">
+          <span class="list-num">02</span>
+          <span>Integritas harga, kunci baris stok, pemisahan peran, dan keamanan sesi dijaga langsung di sisi server.</span>
+        </div>
+        <div class="closing-point">
+          <span class="list-num">03</span>
+          <span>Aplikasi telah terpasang di server cloud pada laris.mrramdn.com lengkap dengan data contoh yang siap diuji.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="closing-thanks">
+      <h3>Terima kasih</h3>
+      <span>Rifki Ramdani · laris.mrramdn.com</span>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Laris · Pengembangan Aplikasi</span>
+      <span class="num">20 / 20</span>
+    </footer>
+  </section>
+
+</body>
+</html>

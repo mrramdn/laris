@@ -1,0 +1,5 @@
+# Abstraksi
+
+Toko kopi skala kecil yang menjual minuman sekaligus menyangrai biji kopi sendiri sering mencatat penjualan dan persediaan secara manual. Pencatatan terpisah tersebut menyebabkan selisih antara jumlah stok fisik, hasil sangrai, dan catatan kas harian. Laris adalah aplikasi kasir berbasis web yang dirancang untuk menyatukan pencatatan transaksi, pengelolaan stok, dan pencatatan batch sangrai dalam satu sistem. Aplikasi ini digunakan oleh dua peran, yaitu kasir untuk memproses penjualan serta mencetak struk, dan admin atau pemilik untuk memantau dashboard pendapatan, mengelola produk, menyesuaikan stok, mencatat hasil sangrai, serta mengatur akun pengguna. Laris dibangun menggunakan Next.js, TypeScript, Drizzle ORM, dan MySQL, lalu dijalankan dalam kontainer Docker pada server cloud di belakang nginx dan Cloudflare. Hasilnya adalah aplikasi yang dapat diakses langsung pada laris.mrramdn.com lengkap dengan data contoh untuk pengujian.
+
+Kata kunci: aplikasi kasir, point of sale, kopi specialty, manajemen stok, Next.js
