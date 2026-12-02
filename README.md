@@ -81,6 +81,12 @@ Variabel lingkungan ada di `.env.example`.
 500 transaksi sampai jam saat seed dijalankan), lengkap dengan mutasi stoknya. Riwayat dibuat dengan bilangan acak
 berbenih tetap, sehingga angka di dashboard masuk akal dan bisa diulang.
 
+**Mode demo.** Supaya dashboard "hari ini" tidak kosong beberapa hari setelah seed, server menambah penjualan contoh
+mengikuti jam (15 detik setelah mulai, lalu tiap 10 menit; `src/lib/demo.ts`). Hari yang terlewat ikut diisi, paling
+jauh 13 hari ke belakang. Tidak ada yang dihapus: sesi login dan transaksi yang dibuat lewat kasir tetap ada, dan hanya
+minuman tanpa pelacakan stok yang dijual sehingga stok tidak berubah. Aktif bila `DEMO_TOPUP=true`; bila variabel itu
+tidak diisi, mengikuti `SEED_ON_EMPTY`. Isi `DEMO_TOPUP=false` untuk pemakaian sungguhan.
+
 ## Susunan kode
 
 ```
