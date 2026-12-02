@@ -28,7 +28,13 @@ export function Dialog({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (open && !el.open) el.showModal();
+    if (open && !el.open) {
+      el.showModal();
+      // Fokus otomatis ke tombol di bawah bisa menggulir isi; dialog selalu dibuka dari atas.
+      requestAnimationFrame(() => {
+        el.scrollTop = 0;
+      });
+    }
     if (!open && el.open) el.close();
   }, [open]);
 

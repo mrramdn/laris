@@ -63,7 +63,7 @@ export default async function DashboardPage() {
           <RevenueChart days={data.days} todayKey={data.todayKey} />
         </Card>
 
-        <div className="grid content-start gap-4">
+        <div className="grid min-w-0 grid-cols-1 content-start gap-4">
           <PaymentMix methods={data.methods} />
           <BusyHours hours={data.hours} />
         </div>

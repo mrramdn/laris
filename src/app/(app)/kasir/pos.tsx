@@ -199,7 +199,7 @@ export function Pos({ categories, products }: { categories: Category[]; products
   );
 
   return (
-    <div className="lg:grid lg:h-dvh lg:grid-cols-[minmax(0,1fr)_400px]">
+    <div className="lg:grid lg:h-dvh lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_400px]">
       <section className="flex min-w-0 flex-col lg:h-dvh">
         <header className="px-4 pt-5 sm:px-8 lg:pt-7">
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
@@ -271,7 +271,7 @@ export function Pos({ categories, products }: { categories: Category[]; products
               <p className="mt-1 text-sm text-ink-3">Coba kata lain, atau pilih kategori Semua.</p>
             </div>
           ) : (
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+            <ul className="grid grid-cols-[repeat(auto-fill,minmax(148px,1fr))] gap-3">
               {visible.map((p) => (
                 <li key={p.id}>
                   <ProductTile

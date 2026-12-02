@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 /** Tabel data di dalam Card. Di layar sempit tabel bergulir mendatar, halamannya tidak. */
 export function Table({ className, ...rest }: HTMLAttributes<HTMLTableElement>) {
   return (
-    <div className="scroll-slim overflow-x-auto">
+    <div className="scroll-slim relative overflow-x-auto">
       <table className={cn("w-full min-w-[640px] border-collapse text-sm", className)} {...rest} />
     </div>
   );

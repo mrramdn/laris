@@ -211,7 +211,7 @@ function ErrorNote({ message }: { message?: string }) {
 
 function DialogActions({ onCancel, pending, submitLabel, pendingLabel, danger, disabled }: { onCancel: () => void; pending: boolean; submitLabel: string; pendingLabel: string; danger?: boolean; disabled?: boolean }) {
   return (
-    <div className="grid grid-cols-2 gap-2 pt-1">
+    <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-2 pt-1">
       <Button variant="secondary" size="lg" onClick={onCancel} disabled={pending}>
         Batal
       </Button>

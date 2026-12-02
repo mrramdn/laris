@@ -101,7 +101,7 @@ export function AppNav({ user }: { user: CurrentUser }) {
       </aside>
 
       <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-surface/95 px-4 backdrop-blur lg:hidden">
-        <Logo />
+        <Logo compact />
         <button
           type="button"
           onClick={() => setOpen(true)}
