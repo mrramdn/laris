@@ -1159,9 +1159,11 @@
 </ul>
 <h2>7.3 Deployment</h2>
 <p>Aplikasi berjalan di sebuah server cloud (Oracle Cloud, Ubuntu, arm64). Image dibangun dari <code>Dockerfile</code> dengan keluaran Next.js standalone. Saat kontainer menyala, migrasi diterapkan, data contoh diisi bila database kosong, lalu server dijalankan. Kontainer aplikasi hanya mendengarkan di <code>127.0.0.1:3480</code>; database berada di jaringan internal tanpa port keluar. nginx meneruskan <code>laris.mrramdn.com</code> ke aplikasi, dan Cloudflare berada di depannya untuk DNS dan TLS.</p>
+<h2>7.4 Mode demo</h2>
+<p>Data contoh dibuat mundur dari saat pengisian, sehingga beberapa hari kemudian bagian "hari ini" di dashboard akan kosong. Untuk itu server menjalankan mode demo: 15 detik setelah menyala, lalu setiap 10 menit, penjualan contoh ditambahkan sampai jam saat itu (jam buka 07.30 sampai 21.30 WIB), dan hari yang terlewat ikut diisi paling jauh 13 hari ke belakang. Tidak ada data yang dihapus: sesi login dan transaksi yang dibuat lewat kasir tetap ada, dan hanya minuman tanpa pelacakan stok yang dijual sehingga stok tidak berubah. Mode ini dimatikan dengan <code>DEMO_TOPUP=false</code> untuk pemakaian sungguhan.</p>
 
 <h1><span>8</span>Prototipe aplikasi</h1>
-<p>Prototipe adalah aplikasi yang berjalan. Tangkapan layar berikut diambil dari <code>https://laris.mrramdn.com</code>.</p>
+<p>Prototipe adalah aplikasi yang berjalan. Tangkapan layar berikut diambil dari <code>https://laris.mrramdn.com</code>, kecuali dashboard yang diambil dari salinan lokal dengan jam diatur ke tengah hari.</p>
 <figure class="shot"><img src="img/login.png" alt="Halaman masuk dengan dua akun demo dan catatan bahwa aplikasi hanya mencatat pembayaran."><figcaption>Gambar 7. Halaman masuk dengan dua akun demo dan catatan bahwa aplikasi hanya mencatat pembayaran.</figcaption></figure>
 <figure class="shot"><img src="img/kasir.png" alt="Layar kasir: pencarian, filter kategori, kartu produk dan keranjang pesanan."><figcaption>Gambar 8. Layar kasir: pencarian, filter kategori, kartu produk dan keranjang pesanan.</figcaption></figure>
 <figure class="shot"><img src="img/bayar.png" alt="Dialog pembayaran: metode tunai, QRIS atau debit, uang diterima dan kembalian."><figcaption>Gambar 9. Dialog pembayaran: metode tunai, QRIS atau debit, uang diterima dan kembalian.</figcaption></figure>
