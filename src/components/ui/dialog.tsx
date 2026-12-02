@@ -41,7 +41,7 @@ export function Dialog({
       }}
       className={cn(
         "m-0 mt-auto w-full max-w-none rounded-t-3xl bg-surface p-0 text-ink shadow-pop backdrop:bg-ink/40",
-        "open:animate-sheet sm:m-auto sm:max-w-md sm:rounded-3xl sm:open:animate-rise",
+        "open:animate-sheet sm:m-auto sm:max-w-md sm:rounded-card sm:open:animate-rise",
         "max-h-[92dvh] overflow-y-auto",
         className,
       )}

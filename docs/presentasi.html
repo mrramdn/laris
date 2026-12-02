@@ -189,14 +189,9 @@
     }
 
     .logo-mark {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: var(--accent);
+      width: 44px;
+      height: 44px;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
     }
 
     .cover-tag {
@@ -712,9 +707,9 @@
   <section class="slide slide-cover">
     <div class="cover-top">
       <span class="logo-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 16.5 10 11l3.5 3.5L19 7.5" />
-          <path d="M14.5 7.5H19V12" />
+        <svg viewBox="0 0 24 24" width="44" height="44">
+          <path fill="#ea580c" d="M6.5 2.5h11A1.5 1.5 0 0 1 19 4v17.5l-2.33-1.75-2.34 1.75L12 19.75 9.67 21.5l-2.34-1.75L5 21.5V4a1.5 1.5 0 0 1 1.5-1.5Z" />
+          <path d="M9.6 7v7.4h4.9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </span>
       <span class="cover-tag">Presentasi Proyek</span>
@@ -1945,7 +1940,7 @@
         <div class="proto-frame">
           <img src="img/bayar.png" alt="Dialog pembayaran Laris dengan pilihan metode tunai, QRIS, dan debit" />
         </div>
-        <figcaption class="proto-caption">Pembayaran mendukung tunai dengan perhitungan kembalian otomatis, QRIS, dan debit.</figcaption>
+        <figcaption class="proto-caption">Pembayaran tunai (dengan kembalian), QRIS, dan debit hanya dicatat; tidak ada payment gateway.</figcaption>
       </figure>
 
       <figure class="proto-card">
@@ -2130,6 +2125,8 @@
         </ol>
       </div>
     </div>
+
+    <p class="dict-note" style="margin-top: 28px;">Batasan: Laris adalah aplikasi pencatatan penjualan dan stok. Tidak ada payment gateway; pembayaran tunai, QRIS, dan debit hanya dicatat sebagai metode bayar dan uangnya diterima di luar aplikasi.</p>
 
     <footer class="slide-footer">
       <span>Laris · Pengembangan Aplikasi</span>

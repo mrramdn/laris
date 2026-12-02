@@ -39,8 +39,8 @@ export function CategoryIcon({ category, size = "md", className }: { category: C
       className={cn(
         "flex shrink-0 items-center justify-center",
         size === "sm" && "size-8 rounded-lg",
-        size === "md" && "size-10 rounded-xl",
-        size === "lg" && "size-12 rounded-2xl",
+        size === "md" && "size-10 rounded-control",
+        size === "lg" && "size-12 rounded-card",
         className,
       )}
     >

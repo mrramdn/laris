@@ -34,8 +34,8 @@
   --color-info: #2563eb;
   --color-info-soft: #e8f0fe;
 
-  --radius-card: 1rem;
-  --radius-control: 0.625rem;
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem;
 
   --shadow-pop: 0 4px 8px -2px rgb(27 31 39 / 0.06), 0 20px 40px -12px rgb(27 31 39 / 0.22);
   --shadow-card: 0 1px 2px rgb(27 31 39 / 0.04), 0 1px 3px rgb(27 31 39 / 0.03);

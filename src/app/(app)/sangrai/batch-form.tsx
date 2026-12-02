@@ -150,7 +150,7 @@ function BatchDialog({
   if (saved) {
     return (
       <Dialog open={open} onClose={onClose} title="Batch tersimpan" description={saved.code}>
-        <div className="flex items-center gap-3 rounded-2xl bg-accent-soft p-4">
+        <div className="flex items-center gap-3 rounded-card bg-accent-soft p-4">
           <span className="flex size-10 shrink-0 animate-pop items-center justify-center rounded-full bg-accent text-white">
             <Check className="size-5" strokeWidth={2.6} />
           </span>
@@ -266,7 +266,7 @@ function BatchDialog({
             />
           </Field>
 
-          <div className="col-span-2 grid grid-cols-2 gap-3 rounded-2xl bg-accent-soft px-4 py-3.5 text-accent-ink" aria-live="polite">
+          <div className="col-span-2 grid grid-cols-2 gap-3 rounded-card bg-accent-soft px-4 py-3.5 text-accent-ink" aria-live="polite">
             <div>
               <p className="eyebrow !text-accent-ink/70">Susut</p>
               <p className="num mt-0.5 text-2xl leading-8 font-semibold">{loss !== null && !heavier ? formatPercent(loss) : "—"}</p>

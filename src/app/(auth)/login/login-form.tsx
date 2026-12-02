@@ -28,10 +28,10 @@ export function LoginForm() {
     <div>
       <form ref={form} action={action} className="space-y-4">
         <Field label="Nama pengguna">
-          <Input name="username" autoComplete="username" autoCapitalize="none" defaultValue={state.username} required autoFocus className="h-12" />
+          <Input name="username" autoComplete="username" autoCapitalize="none" defaultValue={state.username} required autoFocus />
         </Field>
         <Field label="Kata sandi">
-          <Input name="password" type="password" autoComplete="current-password" required className="h-12" />
+          <Input name="password" type="password" autoComplete="current-password" required />
         </Field>
         {state.error ? (
           <p role="alert" className="rounded-control bg-danger-soft px-3 py-2.5 text-sm text-danger">
@@ -44,8 +44,8 @@ export function LoginForm() {
         </Button>
       </form>
 
-      <div className="mt-8">
-        <p className="eyebrow mb-2">Akun demo, ketuk untuk langsung masuk</p>
+      <div className="mt-6 border-t border-line pt-5">
+        <p className="eyebrow mb-2">Akun demo, ketuk untuk masuk</p>
         <div className="grid grid-cols-2 gap-2">
           {DEMO.map((d) => (
             <button

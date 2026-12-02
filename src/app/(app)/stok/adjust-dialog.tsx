@@ -96,7 +96,7 @@ export function AdjustDialog({ product, onClose }: { product: StockRow | null; o
           })}
         </div>
 
-        <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-2xl bg-sunken px-4 py-3.5">
+        <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-card bg-sunken px-4 py-3.5">
           <div>
             <p className="eyebrow">Sekarang</p>
             <p className="num mt-0.5 text-2xl leading-8 font-semibold">{formatNumber(current)}</p>

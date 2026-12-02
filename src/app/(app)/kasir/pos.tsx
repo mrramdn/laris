@@ -295,7 +295,7 @@ export function Pos({ categories, products }: { categories: Category[]; products
           <button
             type="button"
             onClick={() => setCartOpen(true)}
-            className="flex h-14 w-full items-center justify-between rounded-2xl bg-accent px-4 text-white shadow-lift active:scale-[0.99]"
+            className="flex h-14 w-full items-center justify-between rounded-card bg-accent px-4 text-white shadow-lift active:scale-[0.99]"
           >
             <span className="flex items-center gap-3">
               <span className="num flex size-8 items-center justify-center rounded-full bg-white text-sm font-bold text-accent-ink">{itemCount}</span>
@@ -567,7 +567,7 @@ function CartPanel(props: {
             {formatNumber(total)}
           </span>
         </div>
-        <Button variant="accent" size="lg" disabled={empty} onClick={props.onPay} className="mt-4 h-13 w-full justify-between! rounded-xl px-5 text-base">
+        <Button variant="accent" size="lg" disabled={empty} onClick={props.onPay} className="mt-4 h-13 w-full justify-between! rounded-control px-5 text-base">
           Bayar
           <span className="num font-bold">{formatRupiah(total)}</span>
         </Button>
@@ -624,7 +624,7 @@ function PaymentDialog({
   if (receipt) {
     return (
       <Dialog open={open} onClose={close} title="Pembayaran diterima" description={receipt.invoiceNo}>
-        <div className="mb-4 flex items-center gap-3 rounded-2xl bg-ok-soft p-4">
+        <div className="mb-4 flex items-center gap-3 rounded-card bg-ok-soft p-4">
           <span className="flex size-10 shrink-0 animate-pop items-center justify-center rounded-full bg-ok text-white">
             <Check className="size-5" strokeWidth={2.6} />
           </span>
@@ -651,7 +651,7 @@ function PaymentDialog({
 
   return (
     <Dialog open={open} onClose={close} title="Pembayaran">
-      <div className="rounded-2xl bg-accent-soft p-5">
+      <div className="rounded-card bg-accent-soft p-5">
         <p className="text-[13px] font-medium text-accent-ink">Total tagihan</p>
         <p className="num mt-1 text-4xl leading-10 font-bold">
           <span className="mr-1.5 text-xl font-semibold text-ink-3">Rp</span>
@@ -731,10 +731,13 @@ function PaymentDialog({
         </p>
       ) : null}
 
-      <Button variant="accent" size="lg" disabled={!ready || pending} onClick={pay} className="mt-4 h-13 w-full rounded-xl text-base">
+      <Button variant="accent" size="lg" disabled={!ready || pending} onClick={pay} className="mt-4 h-13 w-full rounded-control text-base">
         {pending ? <LoaderCircle className="size-5 animate-spin" /> : <Check className="size-5" />}
         {pending ? "Menyimpan…" : method === "tunai" ? "Selesaikan pembayaran" : "Pembayaran sudah diterima"}
       </Button>
+      <p className="mt-3 text-center text-xs leading-relaxed text-ink-3">
+        Laris hanya mencatat pembayaran. Tidak ada payment gateway: uang, QRIS dan debit diterima di luar aplikasi.
+      </p>
     </Dialog>
   );
 }

@@ -17,7 +17,7 @@ function Row({ label, value, strong }: { label: string; value: string; strong?: 
 /** Struk satu transaksi. Elemen ini yang keluar saat window.print() dipanggil (lihat data-print di globals.css). */
 export function Receipt({ data, className }: { data: ReceiptData; className?: string }) {
   return (
-    <div data-print className={cn("num rounded-2xl border border-line bg-surface p-5 text-[13px] leading-5 text-ink", className)}>
+    <div data-print className={cn("num rounded-card border border-line bg-surface p-5 text-[13px] leading-5 text-ink", className)}>
       <div className="text-center">
         <p className="text-lg font-bold">{STORE.name}</p>
         <p className="text-xs text-ink-3">{STORE.address}</p>

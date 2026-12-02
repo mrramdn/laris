@@ -6,6 +6,9 @@ bertambah dari barang masuk atau hasil sangrai; pemilik melihat omzet harian di 
 
 Demo: <https://laris.mrramdn.com>
 
+> Laris adalah aplikasi tugas kuliah untuk mencatat penjualan dan stok. Tidak ada payment gateway: pembayaran tunai,
+> QRIS dan debit hanya dicatat sebagai metode bayar, uangnya diterima di luar aplikasi.
+
 | Peran | Nama pengguna | Kata sandi | Akses |
 | --- | --- | --- | --- |
 | Admin | `admin` | `laris123` | semua menu |
