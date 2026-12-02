@@ -101,6 +101,8 @@ docs                      abstraksi, diagram dan materi presentasi
 
 ## Dokumen
 
+- `docs/laris-laporan.pdf`: laporan lengkap 25 halaman (analisis kebutuhan, use case dan skenario, activity diagram, ER
+  diagram dan kamus data, arsitektur, prototipe, pengujian, panduan demo); sumbernya `docs/laporan.html`.
 - `docs/laris-presentasi.pdf`: materi presentasi (abstraksi, use case, activity diagram, ER diagram, arsitektur,
   prototipe).
 - `docs/presentasi.html`: sumber materi presentasi; buka di browser lalu cetak ke PDF untuk membuatnya ulang.
