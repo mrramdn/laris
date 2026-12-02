@@ -62,12 +62,12 @@ export const ROAST_LABEL = {
 } as const;
 
 export const PAYMENT_LABEL = { tunai: "Tunai", qris: "QRIS", debit: "Debit" } as const;
-export const ORDER_TYPE_LABEL = { dine_in: "Minum di tempat", takeaway: "Bawa pulang" } as const;
+export const ORDER_TYPE_LABEL = { dine_in: "Dine in", takeaway: "Takeaway" } as const;
 export const MOVEMENT_LABEL = {
   masuk: "Barang masuk",
   keluar: "Barang keluar",
   opname: "Stok opname",
   penjualan: "Penjualan",
-  sangrai: "Hasil sangrai",
+  roasting: "Hasil roasting",
   batal: "Pembatalan",
 } as const;

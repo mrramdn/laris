@@ -1,5 +1,5 @@
 /**
- * Data contoh: toko kopi specialty dengan dua akun, katalog, batch sangrai dan 14 hari riwayat penjualan.
+ * Data contoh: toko kopi specialty dengan dua akun, katalog, batch roasting dan 14 hari riwayat penjualan.
  * Riwayat dibuat dengan bilangan acak berbenih tetap, jadi hasilnya sama setiap kali untuk tanggal yang sama.
  * Dipakai oleh scripts/seed.ts (CLI) dan scripts/migrate.ts (database kosong saat server pertama kali menyala).
  */
@@ -20,7 +20,7 @@ const CATEGORIES = [
   { name: "Espresso", kind: "minuman" as const },
   { name: "Manual Brew", kind: "minuman" as const },
   { name: "Non-kopi", kind: "minuman" as const },
-  { name: "Biji Kopi", kind: "biji" as const },
+  { name: "Beans", kind: "biji" as const },
   { name: "Makanan", kind: "lainnya" as const },
   { name: "Alat & Merch", kind: "lainnya" as const },
 ];
@@ -56,21 +56,21 @@ const PRODUCTS: SeedProduct[] = [
   { sku: "MBR-001", name: "V60 Gayo Atu Lintang", category: "Manual Brew", price: 35000, origin: "Aceh Tengah", process: "Washed", tastingNotes: "Jeruk, teh hitam, gula merah", weight: 6 },
   { sku: "MBR-002", name: "V60 Kintamani", category: "Manual Brew", price: 35000, origin: "Bali", process: "Natural", tastingNotes: "Stroberi, cokelat, karamel", weight: 5 },
   { sku: "MBR-003", name: "V60 Flores Bajawa", category: "Manual Brew", price: 38000, origin: "Flores", process: "Honey", tastingNotes: "Aprikot, madu, kayu manis", weight: 4 },
-  { sku: "MBR-004", name: "Japanese Iced Coffee", category: "Manual Brew", price: 36000, description: "Seduh langsung di atas es", weight: 5 },
+  { sku: "MBR-004", name: "Japanese Iced Coffee", category: "Manual Brew", price: 36000, description: "Brew langsung di atas es", weight: 5 },
   { sku: "MBR-005", name: "Cold Brew", category: "Manual Brew", price: 30000, description: "Rendam 16 jam", weight: 6 },
-  { sku: "MBR-006", name: "AeroPress", category: "Manual Brew", price: 35000, description: "Biji pilihan barista", weight: 2 },
+  { sku: "MBR-006", name: "AeroPress", category: "Manual Brew", price: 35000, description: "Beans pilihan barista", weight: 2 },
 
   { sku: "NON-001", name: "Matcha Latte", category: "Non-kopi", price: 32000, weight: 6 },
   { sku: "NON-002", name: "Cokelat", category: "Non-kopi", price: 30000, description: "Panas atau es", weight: 4 },
   { sku: "NON-003", name: "Teh Melati", category: "Non-kopi", price: 20000, weight: 3 },
   { sku: "NON-004", name: "Air Mineral", category: "Non-kopi", price: 8000, stock: 46, lowStockAt: 12, weight: 5 },
 
-  { sku: "BJI-001", name: "Gayo Atu Lintang", category: "Biji Kopi", price: 125000, stock: 14, lowStockAt: 6, origin: "Aceh Tengah · 1.500 mdpl", process: "Washed", roastLevel: "light", tastingNotes: "Jeruk, teh hitam, gula merah", weightGram: 200, weight: 1.6 },
-  { sku: "BJI-002", name: "Kintamani Natural", category: "Biji Kopi", price: 120000, stock: 9, lowStockAt: 6, origin: "Bali · 1.300 mdpl", process: "Natural", roastLevel: "medium", tastingNotes: "Stroberi, cokelat, karamel", weightGram: 200, weight: 1.3 },
-  { sku: "BJI-003", name: "Flores Bajawa", category: "Biji Kopi", price: 130000, stock: 4, lowStockAt: 6, origin: "Flores · 1.400 mdpl", process: "Honey", roastLevel: "medium", tastingNotes: "Aprikot, madu, kayu manis", weightGram: 200, weight: 1.1 },
-  { sku: "BJI-004", name: "Java Preanger Puntang", category: "Biji Kopi", price: 145000, stock: 11, lowStockAt: 5, origin: "Jawa Barat · 1.450 mdpl", process: "Washed", roastLevel: "light", tastingNotes: "Melati, apel, madu", weightGram: 200, weight: 1 },
-  { sku: "BJI-005", name: "Toraja Sapan", category: "Biji Kopi", price: 135000, stock: 7, lowStockAt: 5, origin: "Sulawesi Selatan · 1.600 mdpl", process: "Washed", roastLevel: "medium-dark", tastingNotes: "Cokelat hitam, rempah, tembakau", weightGram: 200, weight: 0.8 },
-  { sku: "BJI-006", name: "House Blend Espresso", category: "Biji Kopi", price: 95000, stock: 18, lowStockAt: 8, origin: "Gayo + Toraja", process: "Washed", roastLevel: "dark", tastingNotes: "Cokelat, kacang, karamel", weightGram: 250, weight: 1.8 },
+  { sku: "BNS-001", name: "Gayo Atu Lintang", category: "Beans", price: 125000, stock: 14, lowStockAt: 6, origin: "Aceh Tengah · 1.500 mdpl", process: "Washed", roastLevel: "light", tastingNotes: "Jeruk, teh hitam, gula merah", weightGram: 200, weight: 1.6 },
+  { sku: "BNS-002", name: "Kintamani Natural", category: "Beans", price: 120000, stock: 9, lowStockAt: 6, origin: "Bali · 1.300 mdpl", process: "Natural", roastLevel: "medium", tastingNotes: "Stroberi, cokelat, karamel", weightGram: 200, weight: 1.3 },
+  { sku: "BNS-003", name: "Flores Bajawa", category: "Beans", price: 130000, stock: 4, lowStockAt: 6, origin: "Flores · 1.400 mdpl", process: "Honey", roastLevel: "medium", tastingNotes: "Aprikot, madu, kayu manis", weightGram: 200, weight: 1.1 },
+  { sku: "BNS-004", name: "Java Preanger Puntang", category: "Beans", price: 145000, stock: 11, lowStockAt: 5, origin: "Jawa Barat · 1.450 mdpl", process: "Washed", roastLevel: "light", tastingNotes: "Melati, apel, madu", weightGram: 200, weight: 1 },
+  { sku: "BNS-005", name: "Toraja Sapan", category: "Beans", price: 135000, stock: 7, lowStockAt: 5, origin: "Sulawesi Selatan · 1.600 mdpl", process: "Washed", roastLevel: "medium-dark", tastingNotes: "Cokelat hitam, rempah, tembakau", weightGram: 200, weight: 0.8 },
+  { sku: "BNS-006", name: "House Blend Espresso", category: "Beans", price: 95000, stock: 18, lowStockAt: 8, origin: "Gayo + Toraja", process: "Washed", roastLevel: "dark", tastingNotes: "Cokelat, kacang, karamel", weightGram: 250, weight: 1.8 },
 
   { sku: "MKN-001", name: "Croissant Butter", category: "Makanan", price: 24000, stock: 8, lowStockAt: 6, weight: 6 },
   { sku: "MKN-002", name: "Banana Bread", category: "Makanan", price: 20000, stock: 10, lowStockAt: 5, weight: 4 },
@@ -83,23 +83,23 @@ const PRODUCTS: SeedProduct[] = [
   { sku: "ALT-004", name: "Tote Bag", category: "Alat & Merch", price: 85000, stock: 12, lowStockAt: 4, weight: 0.4 },
 ];
 
-// Batch sangrai per biji: [hari yang lalu, kg biji mentah, susut %]. Hasilnya dikemas per kantong.
+// Batch roasting per biji: [hari yang lalu, kg green beans, weight loss %]. Hasilnya dikemas per kantong.
 const ROASTS: Record<string, Array<[number, number, number]>> = {
-  "BJI-001": [[11, 6, 14], [3, 5, 13.5]],
-  "BJI-002": [[9, 5, 15]],
-  "BJI-003": [[10, 4, 15.5]],
-  "BJI-004": [[6, 4, 13]],
-  "BJI-005": [[8, 3, 17]],
-  "BJI-006": [[12, 8, 18], [2, 6, 18.5]],
+  "BNS-001": [[11, 6, 14], [3, 5, 13.5]],
+  "BNS-002": [[9, 5, 15]],
+  "BNS-003": [[10, 4, 15.5]],
+  "BNS-004": [[6, 4, 13]],
+  "BNS-005": [[8, 3, 17]],
+  "BNS-006": [[12, 8, 18], [2, 6, 18.5]],
 };
 
 const GREEN_NAME: Record<string, string> = {
-  "BJI-001": "Gayo Atu Lintang grade 1",
-  "BJI-002": "Kintamani natural grade 1",
-  "BJI-003": "Bajawa honey grade 1",
-  "BJI-004": "Puntang washed grade 1",
-  "BJI-005": "Toraja Sapan grade 1",
-  "BJI-006": "Blend Gayo 60% + Toraja 40%",
+  "BNS-001": "Gayo Atu Lintang grade 1",
+  "BNS-002": "Kintamani natural grade 1",
+  "BNS-003": "Bajawa honey grade 1",
+  "BNS-004": "Puntang washed grade 1",
+  "BNS-005": "Toraja Sapan grade 1",
+  "BNS-006": "Blend Gayo 60% + Toraja 40%",
 };
 
 const CUSTOMERS = ["Dimas", "Sari", "Yoga", "Ayu", "Bima", "Tasya", "Rama", "Indah", "Fajar", "Gita", "Hana", "Ilham"];
@@ -254,7 +254,7 @@ export async function seed(db: Db, now: Date = new Date()) {
     }
   }
 
-  // Batch sangrai, lalu stok awal dihitung mundur supaya stok akhir sama dengan angka di PRODUCTS.
+  // Batch roasting, lalu stok awal dihitung mundur supaya stok akhir sama dengan angka di PRODUCTS.
   type RoastRow = typeof schema.roastBatches.$inferInsert;
   const roasts: RoastRow[] = [];
   const roasted = new Map<string, Array<{ at: Date; qty: number; batchId: number; code: string }>>();
@@ -306,7 +306,7 @@ export async function seed(db: Db, now: Date = new Date()) {
       }
     }
     for (const r of roasted.get(p.sku) ?? []) {
-      events.push({ at: r.at, qty: r.qty, row: { type: "sangrai", roastBatchId: r.batchId, userId: ADMIN, note: `Batch ${r.code}` } });
+      events.push({ at: r.at, qty: r.qty, row: { type: "roasting", roastBatchId: r.batchId, userId: ADMIN, note: `Batch ${r.code}` } });
     }
     events.sort((a, b) => a.at.getTime() - b.at.getTime());
 

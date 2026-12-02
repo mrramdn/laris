@@ -707,10 +707,7 @@
   <section class="slide slide-cover">
     <div class="cover-top">
       <span class="logo-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="44" height="44">
-          <path fill="#ea580c" d="M6.5 2.5h11A1.5 1.5 0 0 1 19 4v17.5l-2.33-1.75-2.34 1.75L12 19.75 9.67 21.5l-2.34-1.75L5 21.5V4a1.5 1.5 0 0 1 1.5-1.5Z" />
-          <path d="M9.6 7v7.4h4.9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
+        <svg viewBox="0 0 168 168" width="44" height="44"><path d="M18 0H38A18 18 0 0 1 56 18V112H150A18 18 0 0 1 168 130V150A18 18 0 0 1 150 168H18A18 18 0 0 1 0 150V18A18 18 0 0 1 18 0Z" fill="#ea580c"/><rect x="76" width="92" height="92" rx="18" fill="#fdba74"/></svg>
       </span>
       <span class="cover-tag">Presentasi Proyek</span>
     </div>
@@ -742,7 +739,7 @@
     <h2>Abstraksi</h2>
 
     <div class="abstract-box">
-      <p>Toko kopi skala kecil yang menjual minuman sekaligus menyangrai biji kopi sendiri sering mencatat penjualan dan persediaan secara manual. Pencatatan terpisah tersebut menyebabkan selisih antara jumlah stok fisik, hasil sangrai, dan catatan kas harian. Laris adalah aplikasi kasir berbasis web yang dirancang untuk menyatukan pencatatan transaksi, pengelolaan stok, dan pencatatan batch sangrai dalam satu sistem. Aplikasi ini digunakan oleh dua peran, yaitu kasir untuk memproses penjualan serta mencetak struk, dan admin atau pemilik untuk memantau dashboard pendapatan, mengelola produk, menyesuaikan stok, mencatat hasil sangrai, serta mengatur akun pengguna. Laris dibangun menggunakan Next.js, TypeScript, Drizzle ORM, dan MySQL, lalu dijalankan dalam kontainer Docker pada server cloud di belakang nginx dan Cloudflare. Hasilnya adalah aplikasi yang dapat diakses langsung pada laris.mrramdn.com lengkap dengan data contoh untuk pengujian.</p>
+      <p>Toko kopi skala kecil yang menjual minuman sekaligus me-roasting beans sendiri sering mencatat penjualan dan persediaan secara manual. Pencatatan terpisah tersebut menyebabkan selisih antara jumlah stok fisik, hasil roasting, dan catatan kas harian. Laris adalah aplikasi kasir berbasis web yang dirancang untuk menyatukan pencatatan transaksi, pengelolaan stok, dan pencatatan batch roasting dalam satu sistem. Aplikasi ini digunakan oleh dua peran, yaitu kasir untuk memproses penjualan serta mencetak struk, dan admin atau pemilik untuk memantau dashboard pendapatan, mengelola produk, menyesuaikan stok, mencatat hasil roasting, serta mengatur akun pengguna. Laris dibangun menggunakan Next.js, TypeScript, Drizzle ORM, dan MySQL, lalu dijalankan dalam kontainer Docker pada server cloud di belakang nginx dan Cloudflare. Hasilnya adalah aplikasi yang dapat diakses langsung pada laris.mrramdn.com lengkap dengan data contoh untuk pengujian.</p>
     </div>
 
     <div class="keywords">
@@ -775,7 +772,7 @@
           </li>
           <li>
             <span class="list-num">02</span>
-            <span>Hasil sangrai biji kopi belum otomatis menambah stok kantong yang siap dijual.</span>
+            <span>Hasil roasting beans belum otomatis menambah stok kantong yang siap dijual.</span>
           </li>
           <li>
             <span class="list-num">03</span>
@@ -793,7 +790,7 @@
           </li>
           <li>
             <span class="list-num">02</span>
-            <span>Menghubungkan catatan batch sangrai dan pembatalan transaksi ke riwayat mutasi stok.</span>
+            <span>Menghubungkan catatan batch roasting dan pembatalan transaksi ke riwayat mutasi stok.</span>
           </li>
           <li>
             <span class="list-num">03</span>
@@ -846,7 +843,7 @@
           <td><span class="menu-name">Produk</span><span class="menu-group">Kelola</span></td>
           <td class="center"><span class="mark-yes" aria-label="Ya">&#10003;</span></td>
           <td class="center"><span class="mark-no">&ndash;</span></td>
-          <td class="muted">Kelola katalog dan kategori, termasuk asal, proses, tingkat sangrai, catatan rasa, dan berat biji kopi.</td>
+          <td class="muted">Kelola katalog dan kategori, termasuk asal, proses, roast level, tasting notes, dan berat beans.</td>
         </tr>
         <tr>
           <td><span class="menu-name">Stok</span><span class="menu-group">Kelola</span></td>
@@ -855,16 +852,16 @@
           <td class="muted">Catat barang masuk, barang keluar, dan stok opname beserta riwayat mutasi setiap perubahan.</td>
         </tr>
         <tr>
-          <td><span class="menu-name">Sangrai</span><span class="menu-group">Kelola</span></td>
+          <td><span class="menu-name">Beans</span><span class="menu-group">Kelola</span></td>
           <td class="center"><span class="mark-yes" aria-label="Ya">&#10003;</span></td>
           <td class="center"><span class="mark-no">&ndash;</span></td>
-          <td class="muted">Catat batch sangrai (berat mentah, matang, susut) dan tambahkan kantong hasil sangrai ke stok.</td>
+          <td class="muted">Catat batch roasting (green beans, roasted beans, weight loss) dan tambahkan kantong hasil roasting ke stok.</td>
         </tr>
         <tr>
           <td><span class="menu-name">Pengguna</span><span class="menu-group">Kelola</span></td>
           <td class="center"><span class="mark-yes" aria-label="Ya">&#10003;</span></td>
           <td class="center"><span class="mark-no">&ndash;</span></td>
-          <td class="muted">Tambah akun, ubah peran antara admin dan kasir, atur ulang kata sandi, dan nonaktifkan akun.</td>
+          <td class="muted">Tambah akun, ubah peran antara admin dan kasir, atur ulang password, dan nonaktifkan akun.</td>
         </tr>
       </tbody>
     </table>
@@ -944,7 +941,7 @@
           <line x1="294" y1="243" x2="294" y2="283" marker-end="url(#uc-open)" />
           <!-- Membatalkan transaksi <<include>> Mengembalikan stok -->
           <line x1="756" y1="70" x2="646" y2="70" marker-end="url(#uc-open)" />
-          <!-- Mencatat batch sangrai <<include>> Menambah stok -->
+          <!-- Mencatat batch roasting <<include>> Menambah stok -->
           <line x1="756" y1="146" x2="634" y2="146" marker-end="url(#uc-open)" />
         </g>
 
@@ -994,7 +991,7 @@
           <text x="866" y="75" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Membatalkan transaksi</text>
 
           <ellipse cx="866" cy="146" rx="110" ry="22" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
-          <text x="866" y="151" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Mencatat batch sangrai</text>
+          <text x="866" y="151" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Mencatat batch roasting</text>
 
           <ellipse cx="866" cy="214" rx="98" ry="22" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
           <text x="866" y="219" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Melihat dashboard</text>
@@ -1116,7 +1113,7 @@
 
         <!-- Error Box -->
         <rect x="96" y="155" width="188" height="43" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
-        <text x="190" y="181" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Tampilkan pesan galat</text>
+        <text x="190" y="181" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Tampilkan pesan error</text>
 
         <!-- Sistem Row 1 -->
         <rect x="700" y="240" width="176" height="56" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
@@ -1174,11 +1171,11 @@
   <!-- SLIDE 7: ACTIVITY DIAGRAM - BATCH SANGRAI -->
   <section class="slide slide-compact">
     <div class="eyebrow">Alur Proses</div>
-    <h2>Activity diagram: batch sangrai</h2>
-    <p class="subtitle">Mengikuti aksi createBatch (src/app/(app)/sangrai/actions.ts) khusus untuk peran admin.</p>
+    <h2>Activity diagram: batch roasting</h2>
+    <p class="subtitle">Mengikuti aksi createBatch (src/app/(app)/beans/actions.ts) khusus untuk peran admin.</p>
 
     <div class="diagram-wrap">
-      <svg viewBox="0 0 1152 480" width="1152" height="480" role="img" aria-label="Activity diagram pencatatan batch sangrai antara Admin dan Sistem">
+      <svg viewBox="0 0 1152 480" width="1152" height="480" role="img" aria-label="Activity diagram pencatatan batch roasting antara Admin dan Sistem">
         <defs>
           <marker id="roast-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
             <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#1b1f27" />
@@ -1235,8 +1232,8 @@
         <!-- Admin Actions -->
         <rect x="126" y="40" width="228" height="56" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
         <text x="240" y="64" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">
-          <tspan x="240" dy="0">Isi form batch sangrai</tspan>
-          <tspan x="240" dy="17">(biji, berat, tanggal, kantong)</tspan>
+          <tspan x="240" dy="0">Isi form batch roasting</tspan>
+          <tspan x="240" dy="17">(beans, berat, tanggal, kantong)</tspan>
         </text>
 
         <rect x="916" y="40" width="156" height="56" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
@@ -1251,13 +1248,13 @@
 
         <!-- Error Box -->
         <rect x="140" y="151" width="196" height="42" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
-        <text x="238" y="177" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Tampilkan pesan galat</text>
+        <text x="238" y="177" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Tampilkan pesan error</text>
 
         <!-- Sistem Row 1 -->
         <rect x="712" y="238" width="216" height="56" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
         <text x="820" y="262" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">
           <tspan x="820" dy="0">Validasi input, tanggal, dan</tspan>
-          <tspan x="820" dy="17">berat matang &lt; berat mentah</tspan>
+          <tspan x="820" dy="17">berat roasted beans &lt; berat green beans</tspan>
         </text>
 
         <polygon points="602,232 668,266 602,300 536,266" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
@@ -1265,7 +1262,7 @@
 
         <rect x="286" y="238" width="206" height="56" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
         <text x="389" y="262" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">
-          <tspan x="389" dy="0">Cek produk biji, lacak stok,</tspan>
+          <tspan x="389" dy="0">Cek produk beans, lacak stok,</tspan>
           <tspan x="389" dy="17">dan batas berat kantong</tspan>
         </text>
 
@@ -1292,7 +1289,7 @@
         <rect x="506" y="374" width="210" height="56" rx="10" fill="#fff1e7" stroke="#ea580c" stroke-width="1.5" />
         <text x="611" y="398" text-anchor="middle" font-size="13.5" font-weight="600" fill="#b84208">
           <tspan x="611" dy="0">Tambah stok kantong</tspan>
-          <tspan x="611" dy="17">lewat mutasi "sangrai"</tspan>
+          <tspan x="611" dy="17">lewat mutasi "roasting"</tspan>
         </text>
 
         <rect x="768" y="374" width="152" height="56" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
@@ -1382,7 +1379,7 @@
 
         <!-- Error Box -->
         <rect x="338" y="152" width="198" height="42" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
-        <text x="437" y="178" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Tampilkan pesan galat</text>
+        <text x="437" y="178" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1b1f27">Tampilkan pesan error</text>
 
         <!-- Sistem Row 1 -->
         <rect x="706" y="236" width="208" height="56" rx="10" fill="#ffffff" stroke="#1b1f27" stroke-width="1.5" />
@@ -1746,7 +1743,7 @@
         <tr>
           <td class="tbl-name">stock_movements</td>
           <td>PK <span class="mono">id</span>; FK <span class="mono">product_id</span>, <span class="mono">user_id</span>, <span class="mono">sale_id</span>?, <span class="mono">roast_batch_id</span>?</td>
-          <td class="col-list">id int, product_id int, type enum(masuk, keluar, opname, penjualan, sangrai, batal), qty int, stock_after int, note varchar(160)?, sale_id int? (set null), roast_batch_id int? (set null), user_id int, created_at timestamp</td>
+          <td class="col-list">id int, product_id int, type enum(masuk, keluar, opname, penjualan, roasting, batal), qty int, stock_after int, note varchar(160)?, sale_id int? (set null), roast_batch_id int? (set null), user_id int, created_at timestamp</td>
         </tr>
       </tbody>
     </table>
@@ -1920,7 +1917,7 @@
         <div class="proto-frame">
           <img src="img/kasir.png" alt="Layar kasir Laris berisi pencarian produk, filter kategori, dan keranjang belanja" />
         </div>
-        <figcaption class="proto-caption">Layar kasir untuk mencari produk berdasarkan nama, SKU, atau asal biji, lalu menyusun keranjang.</figcaption>
+        <figcaption class="proto-caption">Layar kasir untuk mencari produk berdasarkan nama, SKU, atau asal beans, lalu menyusun keranjang.</figcaption>
       </figure>
     </div>
 
@@ -1992,9 +1989,9 @@
     <div class="proto-grid">
       <figure class="proto-card">
         <div class="proto-frame">
-          <img src="img/produk.png" alt="Halaman pengelolaan produk dan kategori Laris termasuk atribut biji kopi" />
+          <img src="img/produk.png" alt="Halaman pengelolaan produk dan kategori Laris termasuk atribut beans" />
         </div>
-        <figcaption class="proto-caption">Menu Produk mengelola katalog, kategori, harga, pelacakan stok, serta atribut biji kopi.</figcaption>
+        <figcaption class="proto-caption">Menu Produk mengelola katalog, kategori, harga, pelacakan stok, serta atribut beans.</figcaption>
       </figure>
 
       <figure class="proto-card">
@@ -2014,14 +2011,14 @@
   <!-- SLIDE 17: PROTOTIPE 5 (SANGRAI & MOBILE) -->
   <section class="slide">
     <div class="eyebrow">Prototipe Aplikasi</div>
-    <h2>Batch sangrai dan tampilan seluler</h2>
+    <h2>Batch roasting dan tampilan seluler</h2>
 
     <div class="proto-grid desktop-mobile">
       <figure class="proto-card">
         <div class="proto-frame">
-          <img src="img/sangrai.png" alt="Halaman pencatatan batch sangrai Laris dengan berat mentah, berat matang, susut, dan kantong" />
+          <img src="img/beans.png" alt="Halaman pencatatan batch roasting Laris dengan berat green beans, berat roasted beans, weight loss, dan kantong" />
         </div>
-        <figcaption class="proto-caption">Menu Sangrai mencatat berat mentah, berat matang, persentase susut, dan langsung menambah stok kantong.</figcaption>
+        <figcaption class="proto-caption">Menu Beans mencatat berat green beans, berat roasted beans, persentase weight loss, dan langsung menambah stok kantong.</figcaption>
       </figure>
 
       <figure class="proto-card">
@@ -2064,8 +2061,8 @@
 
       <div class="rule-card">
         <span class="rule-idx">04</span>
-        <h3>Hash kata sandi dan sesi</h3>
-        <p>Kata sandi disimpan sebagai hash scrypt. Sesi memakai token acak pada cookie HttpOnly yang disimpan sebagai hash SHA-256 di tabel sessions.</p>
+        <h3>Hash password dan sesi</h3>
+        <p>Password disimpan sebagai hash scrypt. Sesi memakai token acak pada cookie HttpOnly yang disimpan sebagai hash SHA-256 di tabel sessions.</p>
       </div>
     </div>
 
@@ -2093,7 +2090,7 @@
             <tr>
               <th>Peran</th>
               <th>Pengguna</th>
-              <th>Kata sandi</th>
+              <th>Password</th>
               <th>Akses</th>
             </tr>
           </thead>
@@ -2119,7 +2116,7 @@
         <ol class="demo-steps">
           <li><span class="step-badge">1</span><span>Masuk sebagai kasir dan buat satu penjualan tunai.</span></li>
           <li><span class="step-badge">2</span><span>Periksa stok produk yang terjual berkurang pada menu Stok.</span></li>
-          <li><span class="step-badge">3</span><span>Masuk sebagai admin dan catat satu batch sangrai baru.</span></li>
+          <li><span class="step-badge">3</span><span>Masuk sebagai admin dan catat satu batch roasting baru.</span></li>
           <li><span class="step-badge">4</span><span>Batalkan satu transaksi pada menu Transaksi dan lihat stok kembali.</span></li>
           <li><span class="step-badge">5</span><span>Buka Dashboard untuk melihat ringkasan omzet dan grafik harian.</span></li>
         </ol>
@@ -2143,7 +2140,7 @@
       <div class="closing-points">
         <div class="closing-point">
           <span class="list-num">01</span>
-          <span>Laris menyatukan pencatatan kasir, batch sangrai, dan pemantauan stok dalam satu aplikasi web yang terhubung.</span>
+          <span>Laris menyatukan pencatatan kasir, batch roasting, dan pemantauan stok dalam satu aplikasi web yang terhubung.</span>
         </div>
         <div class="closing-point">
           <span class="list-num">02</span>

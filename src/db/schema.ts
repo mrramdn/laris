@@ -40,7 +40,7 @@ export const sessions = mysqlTable(
 export const categories = mysqlTable("categories", {
   id: int("id").autoincrement().primaryKey(),
   name: varchar("name", { length: 60 }).notNull().unique(),
-  // Menentukan atribut yang ditampilkan: biji punya asal, proses dan tingkat sangrai.
+  // Menentukan atribut yang ditampilkan: biji punya asal, proses dan roast level.
   kind: mysqlEnum("kind", ["minuman", "biji", "lainnya"]).notNull().default("minuman"),
   sort: int("sort").notNull().default(0),
 });
@@ -149,7 +149,7 @@ export const stockMovements = mysqlTable(
     productId: int("product_id")
       .notNull()
       .references(() => products.id),
-    type: mysqlEnum("type", ["masuk", "keluar", "opname", "penjualan", "sangrai", "batal"]).notNull(),
+    type: mysqlEnum("type", ["masuk", "keluar", "opname", "penjualan", "roasting", "batal"]).notNull(),
     // Bertanda: positif menambah stok, negatif mengurangi.
     qty: int("qty").notNull(),
     stockAfter: int("stock_after").notNull(),

@@ -92,7 +92,7 @@ export function ProductsView({
             <EmptyState
               icon={<Package className="size-5" strokeWidth={1.9} />}
               title="Belum ada kategori"
-              description="Setiap produk masuk ke satu kategori. Buat kategorinya dulu, misalnya Espresso atau Biji Kopi."
+              description="Setiap produk masuk ke satu kategori. Buat kategorinya dulu, misalnya Espresso atau Beans."
               action={
                 <Link href="/produk?tab=kategori" className={buttonClass("secondary")}>
                   Buat kategori
@@ -114,7 +114,7 @@ export function ProductsView({
             <EmptyState
               icon={<Package className="size-5" strokeWidth={1.9} />}
               title="Belum ada produk"
-              description="Tambahkan menu minuman, biji kopi atau barang lain yang dijual."
+              description="Tambahkan menu minuman, beans atau barang lain yang dijual."
               action={
                 <Button onClick={() => setEditing("new")}>
                   <Plus className="size-4" strokeWidth={2.2} />
@@ -129,7 +129,7 @@ export function ProductsView({
               <tr>
                 <Th>Produk</Th>
                 <Th>Kategori</Th>
-                <Th>Biji</Th>
+                <Th>Beans</Th>
                 <Th className="text-right">Harga</Th>
                 <Th className="text-right">Stok</Th>
                 <Th>Status</Th>

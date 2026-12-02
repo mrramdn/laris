@@ -16,12 +16,12 @@ import { StatTile } from "@/components/stat-tile";
 import { BatchHeader, type BeanOption } from "./batch-form";
 import { formatPercent, formatWeight, lossPercent } from "./loss";
 
-export const metadata: Metadata = { title: "Sangrai" };
+export const metadata: Metadata = { title: "Beans" };
 
 const STEP = 20;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 
-export default async function SangraiPage(props: PageProps<"/sangrai">) {
+export default async function BeansPage(props: PageProps<"/beans">) {
   await requireAdmin();
   const sp = await props.searchParams;
   const limit = Math.min(Math.max(Number.parseInt(one(sp.n), 10) || STEP, STEP), 500);
@@ -71,7 +71,7 @@ export default async function SangraiPage(props: PageProps<"/sangrai">) {
       .innerJoin(categories, eq(categories.id, products.categoryId))
       .where(and(eq(categories.kind, "biji"), eq(products.active, true)))
       .orderBy(asc(products.name)),
-    // Nama biji mentah terakhir per produk, untuk mengisi formulir lebih cepat.
+    // Nama green beans terakhir per produk, untuk mengisi formulir lebih cepat.
     db
       .select({ productId: roastBatches.productId, greenBean: roastBatches.greenBean })
       .from(roastBatches)
@@ -97,13 +97,13 @@ export default async function SangraiPage(props: PageProps<"/sangrai">) {
 
       <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatTile label="Batch, 30 hari" value={formatNumber(recent.length)} hint={recent.length ? `Sejak ${formatDate(since)}` : "Belum ada batch"} />
-        <StatTile label="Biji mentah disangrai" value={formatWeight(green)} hint={`Jadi ${formatWeight(roasted)} matang`} />
+        <StatTile label="Green beans di-roasting" value={formatWeight(green)} hint={`Jadi ${formatWeight(roasted)} roasted beans`} />
         <StatTile label="Kantong dihasilkan" value={formatNumber(bags)} hint="Masuk ke stok" />
-        <StatTile label="Rata-rata susut" value={avgLoss === null ? "—" : formatPercent(avgLoss)} hint="Ditimbang dari total berat" />
+        <StatTile label="Rata-rata weight loss" value={avgLoss === null ? "—" : formatPercent(avgLoss)} hint="Ditimbang dari total berat" />
       </div>
 
       <Card>
-        <CardHeader title="Batch sangrai" hint="Terbaru di atas. Kantong dari tiap batch langsung menambah stok biji." />
+        <CardHeader title="Batch roasting" hint="Terbaru di atas. Kantong dari tiap batch langsung menambah stok beans." />
         {visible.length === 0 ? (
           <EmptyState
             icon={<Flame className="size-5" strokeWidth={1.9} />}
@@ -111,7 +111,7 @@ export default async function SangraiPage(props: PageProps<"/sangrai">) {
             description={
               options.length
                 ? "Catat batch pertama dengan tombol Catat batch. Kantongnya otomatis masuk ke stok."
-                : "Tambahkan produk berkategori biji kopi dulu, lalu catat batch sangrainya di sini."
+                : "Tambahkan produk berkategori beans dulu, lalu catat batch roasting-nya di sini."
             }
             action={
               options.length ? undefined : (
@@ -127,11 +127,11 @@ export default async function SangraiPage(props: PageProps<"/sangrai">) {
               <thead>
                 <tr>
                   <Th>Batch</Th>
-                  <Th>Biji</Th>
-                  <Th>Sangrai</Th>
-                  <Th className="text-right">Mentah</Th>
-                  <Th className="text-right">Matang</Th>
-                  <Th className="text-right">Susut</Th>
+                  <Th>Beans</Th>
+                  <Th>Roast</Th>
+                  <Th className="text-right">Green beans</Th>
+                  <Th className="text-right">Roasted beans</Th>
+                  <Th className="text-right">Weight loss</Th>
                   <Th className="text-right">Kantong</Th>
                   <Th>Oleh</Th>
                 </tr>
@@ -177,7 +177,7 @@ export default async function SangraiPage(props: PageProps<"/sangrai">) {
                 Menampilkan <span className="num">{formatNumber(visible.length)}</span> batch{hasMore ? " terbaru" : ""}
               </p>
               {hasMore ? (
-                <Link href={`/sangrai?n=${limit + STEP}`} scroll={false} className={buttonClass("secondary", "sm")}>
+                <Link href={`/beans?n=${limit + STEP}`} scroll={false} className={buttonClass("secondary", "sm")}>
                   Muat lebih banyak
                 </Link>
               ) : null}

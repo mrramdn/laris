@@ -27,7 +27,7 @@ export type BeanOption = {
 
 type Saved = { code: string; bags: number; stock: number | null; productName: string };
 
-/** Kepala halaman Sangrai beserta tombol dan dialog "Catat batch". */
+/** Kepala halaman Beans beserta tombol dan dialog "Catat batch". */
 export function BatchHeader({ beans, today }: { beans: BeanOption[]; today: string }) {
   const [open, setOpen] = useState(false);
   // Dinaikkan setiap kali dialog dibuka supaya formulirnya selalu mulai bersih.
@@ -36,8 +36,8 @@ export function BatchHeader({ beans, today }: { beans: BeanOption[]; today: stri
   return (
     <>
       <PageHeader
-        title="Sangrai"
-        description="Catatan batch sangrai: berat biji mentah dan matang, susut, dan kantong yang masuk ke stok."
+        title="Beans"
+        description="Catatan batch roasting: berat green beans dan roasted beans, weight loss, dan kantong yang masuk ke stok."
         action={
           <Button
             onClick={() => {
@@ -45,7 +45,7 @@ export function BatchHeader({ beans, today }: { beans: BeanOption[]; today: stri
               setOpen(true);
             }}
             disabled={beans.length === 0}
-            title={beans.length === 0 ? "Belum ada produk biji kopi yang aktif" : undefined}
+            title={beans.length === 0 ? "Belum ada produk beans yang aktif" : undefined}
           >
             <Plus className="size-4" strokeWidth={2.2} />
             Catat batch
@@ -124,7 +124,7 @@ function BatchDialog({
   function submit() {
     setError(null);
     if (!roastLevel) {
-      setFields((f) => ({ ...f, roastLevel: "Pilih tingkat sangrai." }));
+      setFields((f) => ({ ...f, roastLevel: "Pilih roast level." }));
       return;
     }
     startTransition(async () => {
@@ -182,7 +182,7 @@ function BatchDialog({
   }
 
   return (
-    <Dialog open={open} onClose={close} title="Catat batch" description="Kantong yang dihasilkan langsung ditambahkan ke stok biji." className="sm:!max-w-xl">
+    <Dialog open={open} onClose={close} title="Catat batch" description="Kantong yang dihasilkan langsung ditambahkan ke stok beans." className="sm:!max-w-xl">
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -191,10 +191,10 @@ function BatchDialog({
         noValidate
       >
         <div className="grid grid-cols-2 gap-x-3 gap-y-4">
-          <Field label="Biji" error={fields.productId} className="col-span-2">
+          <Field label="Beans" error={fields.productId} className="col-span-2">
             <Select value={productId} onChange={(e) => pickBean(e.target.value)} autoFocus aria-invalid={Boolean(fields.productId)}>
               <option value="" disabled>
-                Pilih biji
+                Pilih beans
               </option>
               {beans.map((b) => (
                 <option key={b.id} value={b.id}>
@@ -204,7 +204,7 @@ function BatchDialog({
               ))}
             </Select>
           </Field>
-          <Field label="Nama biji mentah" hint="Nama dari pemasok, mis. grade atau lot." error={fields.greenBean} className="col-span-2 sm:col-span-1">
+          <Field label="Nama green beans" hint="Nama dari pemasok, mis. grade atau lot." error={fields.greenBean} className="col-span-2 sm:col-span-1">
             <Input
               value={greenBean}
               onChange={(e) => {
@@ -216,7 +216,7 @@ function BatchDialog({
               aria-invalid={Boolean(fields.greenBean)}
             />
           </Field>
-          <Field label="Tanggal sangrai" error={fields.roastDate} className="col-span-2 sm:col-span-1">
+          <Field label="Tanggal roasting" error={fields.roastDate} className="col-span-2 sm:col-span-1">
             <Input
               type="date"
               value={roastDate}
@@ -231,7 +231,7 @@ function BatchDialog({
           </Field>
           <div className="col-span-2">
             <p className="mb-1.5 text-[13px] font-medium text-ink-2">
-              Tingkat sangrai
+              Roast level
               {bean?.roastLevel && roastLevel !== bean.roastLevel ? <span className="ml-1.5 font-normal text-ink-3">(produk ini biasanya {ROAST_LABEL[bean.roastLevel].toLowerCase()})</span> : null}
             </p>
             <RoastLevelPicker
@@ -245,7 +245,7 @@ function BatchDialog({
             {fields.roastLevel ? <p className="mt-1 text-xs text-danger">{fields.roastLevel}</p> : null}
           </div>
 
-          <Field label="Berat mentah" error={fields.greenWeightGram}>
+          <Field label="Berat green beans" error={fields.greenWeightGram}>
             <GramInput
               value={green}
               onChange={(v) => {
@@ -255,7 +255,7 @@ function BatchDialog({
               invalid={Boolean(fields.greenWeightGram)}
             />
           </Field>
-          <Field label="Berat matang" error={heavier ? "Harus lebih kecil dari berat mentah." : fields.roastedWeightGram}>
+          <Field label="Berat roasted beans" error={heavier ? "Harus lebih kecil dari berat green beans." : fields.roastedWeightGram}>
             <GramInput
               value={roasted}
               onChange={(v) => {
@@ -268,7 +268,7 @@ function BatchDialog({
 
           <div className="col-span-2 grid grid-cols-2 gap-3 rounded-card bg-accent-soft px-4 py-3.5 text-accent-ink" aria-live="polite">
             <div>
-              <p className="eyebrow !text-accent-ink/70">Susut</p>
+              <p className="eyebrow !text-accent-ink/70">Weight loss</p>
               <p className="num mt-0.5 text-2xl leading-8 font-semibold">{loss !== null && !heavier ? formatPercent(loss) : "—"}</p>
             </div>
             <div className="text-right">
@@ -279,7 +279,7 @@ function BatchDialog({
 
           <Field
             label="Kantong dihasilkan"
-            error={fields.bagsProduced ?? (overPacked ? `Melebihi berat matang (${bagsN} × ${bean?.weightGram} g).` : undefined)}
+            error={fields.bagsProduced ?? (overPacked ? `Melebihi berat roasted beans (${bagsN} × ${bean?.weightGram} g).` : undefined)}
             hint={
               suggested !== null
                 ? `Saran ${formatNumber(suggested)} kantong @${bean?.weightGram} g, sisa ${formatNumber(roastedG - suggested * bean!.weightGram!)} g.`

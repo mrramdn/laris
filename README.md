@@ -1,15 +1,15 @@
 # Laris
 
 Aplikasi kasir (point of sale) berbasis web untuk toko kecil. Data contohnya sebuah kedai kopi specialty yang
-menyangrai bijinya sendiri: kasir menjual minuman, biji kopi, makanan dan alat seduh; stok berkurang saat terjual dan
-bertambah dari barang masuk atau hasil sangrai; pemilik melihat omzet harian di dashboard.
+roasting beans-nya sendiri: kasir menjual minuman, beans, makanan dan alat brewing; stok berkurang saat terjual dan
+bertambah dari barang masuk atau hasil roasting; pemilik melihat omzet harian di dashboard.
 
 Demo: <https://laris.mrramdn.com>
 
 > Laris adalah aplikasi tugas kuliah untuk mencatat penjualan dan stok. Tidak ada payment gateway: pembayaran tunai,
 > QRIS dan debit hanya dicatat sebagai metode bayar, uangnya diterima di luar aplikasi.
 
-| Peran | Nama pengguna | Kata sandi | Akses |
+| Peran | Username | Password | Akses |
 | --- | --- | --- | --- |
 | Admin | `admin` | `laris123` | semua menu |
 | Kasir | `kasir` | `laris123` | Kasir dan Transaksi |
@@ -20,13 +20,13 @@ Dua akun itu juga tertulis di halaman masuk; ketuk salah satunya untuk langsung 
 
 | Menu | Untuk | Isi |
 | --- | --- | --- |
-| Kasir | admin, kasir | Cari produk (nama, SKU, asal biji), filter kategori, keranjang dengan catatan per item, diskon, jenis pesanan, bayar tunai (dengan kembalian), QRIS atau debit, struk yang bisa dicetak |
+| Kasir | admin, kasir | Cari produk (nama, SKU, asal beans), filter kategori, keranjang dengan catatan per item, diskon, jenis pesanan, bayar tunai (dengan kembalian), QRIS atau debit, struk yang bisa dicetak |
 | Transaksi | admin, kasir | Riwayat dengan filter tanggal, status, metode dan nomor invoice; detail dan cetak ulang struk; pembatalan oleh admin, yang mengembalikan stok |
 | Dashboard | admin | Pendapatan hari ini dibanding kemarin, grafik 14 hari, produk terlaris, metode bayar, jam ramai, stok menipis |
-| Produk | admin | Katalog dan kategori; produk biji punya asal, proses, tingkat sangrai, catatan rasa dan berat kantong |
+| Produk | admin | Katalog dan kategori; produk beans punya asal, proses, roast level, tasting notes dan berat kantong |
 | Stok | admin | Barang masuk, barang keluar dan stok opname, dengan riwayat mutasi setiap perubahan |
-| Sangrai | admin | Catatan batch sangrai: berat mentah dan matang, susut, kantong yang dihasilkan langsung menjadi stok |
-| Pengguna | admin | Tambah akun, ubah peran, reset kata sandi, nonaktifkan |
+| Beans | admin | Catatan batch roasting: berat green beans dan roasted beans, weight loss, kantong yang dihasilkan langsung menjadi stok |
+| Pengguna | admin | Tambah akun, ubah peran, reset password, nonaktifkan |
 
 Aturan yang dijaga di server, bukan hanya di tampilan:
 
@@ -34,7 +34,7 @@ Aturan yang dijaga di server, bukan hanya di tampilan:
 - Stok hanya berubah lewat satu fungsi (`src/lib/inventory.ts`) yang mengunci baris produk, menolak stok minus, dan
   menulis catatan mutasinya dalam transaksi database yang sama. Dua kasir tidak bisa menjual barang terakhir bersamaan.
 - Halaman dan aksi admin memeriksa peran di server. Admin terakhir tidak bisa dinonaktifkan atau diturunkan perannya.
-- Kata sandi disimpan sebagai hash scrypt; sesi berupa token acak di cookie `HttpOnly`, yang disimpan sebagai hash
+- Password disimpan sebagai hash scrypt; sesi berupa token acak di cookie `HttpOnly`, yang disimpan sebagai hash
   SHA-256 di tabel `sessions`.
 
 ## Teknologi
@@ -77,7 +77,7 @@ Variabel lingkungan ada di `.env.example`.
 
 ## Data contoh
 
-`scripts/seed-data.ts` mengisi 2 akun, 6 kategori, 32 produk, 8 batch sangrai dan 14 hari riwayat penjualan (sekitar
+`scripts/seed-data.ts` mengisi 2 akun, 6 kategori, 32 produk, 8 batch roasting dan 14 hari riwayat penjualan (sekitar
 500 transaksi sampai jam saat seed dijalankan), lengkap dengan mutasi stoknya. Riwayat dibuat dengan bilangan acak
 berbenih tetap, sehingga angka di dashboard masuk akal dan bisa diulang.
 
@@ -90,7 +90,7 @@ src/app/(app)/transaksi   riwayat, detail, pembatalan
 src/app/(app)/dashboard   ringkasan dan grafik (agregasi di SQL)
 src/app/(app)/produk      katalog dan kategori
 src/app/(app)/stok        penyesuaian stok dan riwayat mutasi
-src/app/(app)/sangrai     batch sangrai
+src/app/(app)/beans     batch roasting
 src/app/(app)/pengguna    akun dan peran
 src/lib                   auth, penjualan, stok, format angka dan tanggal (WIB)
 src/db                    skema Drizzle dan koneksi

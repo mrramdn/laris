@@ -13,7 +13,7 @@ export type UserActionResult = { ok: true } | { ok: false; error: string; field?
 
 const name = z.string().trim().min(2, "Nama minimal 2 huruf.").max(80, "Nama paling panjang 80 huruf.");
 const role = z.enum(["admin", "kasir"], { error: "Pilih peran." });
-const password = z.string().min(8, "Kata sandi minimal 8 karakter.").max(128, "Kata sandi paling panjang 128 karakter.");
+const password = z.string().min(8, "Password minimal 8 karakter.").max(128, "Password paling panjang 128 karakter.");
 const id = z.number().int().positive();
 
 const createSchema = z.object({
@@ -22,8 +22,8 @@ const createSchema = z.object({
     .string()
     .trim()
     .toLowerCase()
-    .min(3, "Nama pengguna minimal 3 karakter.")
-    .max(40, "Nama pengguna paling panjang 40 karakter.")
+    .min(3, "Username minimal 3 karakter.")
+    .max(40, "Username paling panjang 40 karakter.")
     .regex(/^[a-z0-9._-]+$/, "Hanya huruf kecil, angka, titik, garis bawah dan tanda hubung."),
   role,
   password,
@@ -92,7 +92,7 @@ export async function createUser(input: z.input<typeof createSchema>): Promise<U
       role: data.role,
     });
   } catch (err) {
-    if (isDuplicate(err)) return { ok: false, error: `Nama pengguna "${data.username}" sudah dipakai.`, field: "username" };
+    if (isDuplicate(err)) return { ok: false, error: `Username "${data.username}" sudah dipakai.`, field: "username" };
     return fail(err, "tambah pengguna gagal");
   }
   revalidatePath("/pengguna");

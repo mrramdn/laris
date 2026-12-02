@@ -53,7 +53,7 @@ const STORAGE_KEY = "laris.cart.v1";
 
 const METHODS: Array<{ id: Method; label: string; icon: typeof Banknote; hint: string }> = [
   { id: "tunai", label: "Tunai", icon: Banknote, hint: "Masukkan uang yang diterima." },
-  { id: "qris", label: "QRIS", icon: QrCode, hint: "Minta pelanggan memindai QRIS toko, lalu konfirmasi setelah pembayaran masuk." },
+  { id: "qris", label: "QRIS", icon: QrCode, hint: "Minta pelanggan scan QRIS toko, lalu konfirmasi setelah pembayaran masuk." },
   { id: "debit", label: "Debit", icon: CreditCard, hint: "Proses di mesin EDC, lalu konfirmasi setelah transaksi disetujui." },
 ];
 
@@ -227,7 +227,7 @@ export function Pos({ categories, products }: { categories: Category[]; products
                     setQuery("");
                   }
                 }}
-                placeholder="Cari nama, SKU atau asal biji"
+                placeholder="Cari nama, SKU atau asal beans"
                 className="h-11 w-full rounded-control border border-line-strong bg-surface pr-12 pl-10 text-sm shadow-card transition-[border-color,box-shadow] placeholder:text-ink-4 hover:border-ink-4 focus:border-accent focus:ring-4 focus:ring-accent/15 focus:outline-none"
               />
               {query ? (
@@ -448,7 +448,7 @@ function CartPanel(props: {
                 props.orderType === t ? "bg-surface text-ink shadow-card" : "text-ink-3 hover:text-ink",
               )}
             >
-              {t === "dine_in" ? "Minum di tempat" : "Bawa pulang"}
+              {t === "dine_in" ? "Dine in" : "Takeaway"}
             </button>
           ))}
         </div>

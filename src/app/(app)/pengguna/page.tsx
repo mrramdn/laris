@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Pengguna" };
 
 export default async function PenggunaPage() {
   const me = await requireAdmin();
-  // Kolom dipilih satu per satu: hash kata sandi tidak pernah ikut ke browser.
+  // Kolom dipilih satu per satu: hash password tidak pernah ikut ke browser.
   const rows: UserRow[] = await db
     .select({ id: users.id, name: users.name, username: users.username, role: users.role, active: users.active, createdAt: users.createdAt })
     .from(users)

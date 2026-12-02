@@ -7,7 +7,7 @@ const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin
 
 export const metadata: Metadata = {
   title: { default: `${STORE.app} · Kasir`, template: `%s · ${STORE.app}` },
-  description: "Aplikasi kasir (point of sale) berbasis web: penjualan, stok, sangrai dan laporan.",
+  description: "Aplikasi kasir (point of sale) berbasis web: penjualan, stok, roasting dan laporan.",
   robots: { index: false, follow: false },
 };
 

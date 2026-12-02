@@ -67,7 +67,7 @@ export function UsersView({ users, meId }: { users: UserRow[]; meId: number }) {
             <thead>
               <tr>
                 <Th>Nama</Th>
-                <Th>Nama pengguna</Th>
+                <Th>Username</Th>
                 <Th>Peran</Th>
                 <Th>Status</Th>
                 <Th>Dibuat</Th>
@@ -107,7 +107,7 @@ export function UsersView({ users, meId }: { users: UserRow[]; meId: number }) {
                         <IconButton label={`Ubah ${u.name}`} onClick={() => setPanel({ kind: "edit", user: u })}>
                           <Pencil className="size-4" strokeWidth={1.9} />
                         </IconButton>
-                        <IconButton label={`Atur ulang kata sandi ${u.name}`} onClick={() => setPanel({ kind: "password", user: u })}>
+                        <IconButton label={`Atur ulang password ${u.name}`} onClick={() => setPanel({ kind: "password", user: u })}>
                           <KeyRound className="size-4" strokeWidth={1.9} />
                         </IconButton>
                         {u.active ? (
@@ -162,7 +162,7 @@ function IconButton({ label, onClick, disabled, danger, children }: { label: str
   );
 }
 
-/** Menjalankan action lalu memuat ulang data halaman; galat ditampilkan di dialog yang memanggilnya. */
+/** Menjalankan action lalu memuat ulang data halaman; error ditampilkan di dialog yang memanggilnya. */
 function useUserAction() {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -241,7 +241,7 @@ function PasswordInput({ value, onChange, autoFocus }: { value: string; onChange
       <button
         type="button"
         onClick={() => setShown((s) => !s)}
-        aria-label={shown ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
+        aria-label={shown ? "Sembunyikan password" : "Tampilkan password"}
         className="absolute top-1/2 right-1.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-ink-3 hover:bg-sunken hover:text-ink"
       >
         {shown ? <EyeOff className="size-4" strokeWidth={1.9} /> : <Eye className="size-4" strokeWidth={1.9} />}
@@ -292,7 +292,7 @@ function AddUserDialog({ open, onClose }: { open: boolean; onClose: () => void }
   const fieldError = (f: string) => (error?.field === f ? error.error : undefined);
 
   return (
-    <Dialog open={open} onClose={close} title="Tambah pengguna" description="Berikan nama pengguna dan kata sandi ini kepada orangnya.">
+    <Dialog open={open} onClose={close} title="Tambah pengguna" description="Berikan username dan password ini kepada orangnya.">
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -303,7 +303,7 @@ function AddUserDialog({ open, onClose }: { open: boolean; onClose: () => void }
         <Field label="Nama" error={fieldError("name")}>
           <Input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} required autoFocus placeholder="Mis. Nadia Putri" />
         </Field>
-        <Field label="Nama pengguna" hint="3–40 karakter: huruf kecil, angka, titik, garis bawah atau tanda hubung." error={fieldError("username")}>
+        <Field label="Username" hint="3–40 karakter: huruf kecil, angka, titik, garis bawah atau tanda hubung." error={fieldError("username")}>
           <Input
             value={username}
             onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/\s/g, ""))}
@@ -318,7 +318,7 @@ function AddUserDialog({ open, onClose }: { open: boolean; onClose: () => void }
           />
         </Field>
         <RoleField value={role} onChange={setRole} />
-        <Field label="Kata sandi" hint="Minimal 8 karakter." error={fieldError("password")}>
+        <Field label="Password" hint="Minimal 8 karakter." error={fieldError("password")}>
           <PasswordInput value={password} onChange={setPassword} />
         </Field>
         <ErrorNote message={error && !error.field ? error.error : undefined} />
@@ -362,7 +362,7 @@ function PasswordDialog({ user, isMe, onClose }: { user: UserRow; isMe: boolean;
   const close = () => !pending && onClose();
 
   return (
-    <Dialog open onClose={close} title="Atur ulang kata sandi" description={`${user.name} · @${user.username}`}>
+    <Dialog open onClose={close} title="Atur ulang password" description={`${user.name} · @${user.username}`}>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -370,13 +370,13 @@ function PasswordDialog({ user, isMe, onClose }: { user: UserRow; isMe: boolean;
         }}
         className="space-y-4"
       >
-        <Field label="Kata sandi baru" hint="Minimal 8 karakter." error={error?.field === "password" ? error.error : undefined}>
+        <Field label="Password baru" hint="Minimal 8 karakter." error={error?.field === "password" ? error.error : undefined}>
           <PasswordInput value={password} onChange={setPassword} autoFocus />
         </Field>
         <p className="rounded-control bg-sunken px-4 py-3 text-sm leading-relaxed text-ink-2">
           {isMe
-            ? "Anda akan keluar dari semua perangkat, termasuk yang ini, lalu masuk lagi dengan kata sandi baru."
-            : `${user.name} akan keluar dari semua perangkat dan perlu masuk lagi dengan kata sandi baru.`}
+            ? "Anda akan keluar dari semua perangkat, termasuk yang ini, lalu masuk lagi dengan password baru."
+            : `${user.name} akan keluar dari semua perangkat dan perlu masuk lagi dengan password baru.`}
         </p>
         <ErrorNote message={error && error.field !== "password" ? error.error : undefined} />
         <DialogActions onCancel={close} pending={pending} submitLabel="Simpan sandi" pendingLabel="Menyimpan…" disabled={password.length < 8} />

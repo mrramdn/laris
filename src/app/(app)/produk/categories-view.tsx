@@ -43,7 +43,7 @@ export function CategoriesView({ categories, tabs }: { categories: CategoryRow[]
           <EmptyState
             icon={<Tags className="size-5" strokeWidth={1.9} />}
             title="Belum ada kategori"
-            description="Mulai dengan kategori seperti Espresso, Manual Brew atau Biji Kopi."
+            description="Mulai dengan kategori seperti Espresso, Manual Brew atau Beans."
             action={
               <Button onClick={() => setEditing("new")}>
                 <Plus className="size-4" strokeWidth={2.2} />

@@ -28,7 +28,7 @@ const productSchema = z.object({
   origin: text(80, "Asal"),
   process: text(40, "Proses"),
   roastLevel: z.enum(ROAST_LEVELS).nullable(),
-  tastingNotes: text(120, "Catatan rasa"),
+  tastingNotes: text(120, "Tasting notes"),
   weightGram: z.number().int().min(1, "Berat minimal 1 g.").max(100_000, "Berat terlalu besar.").nullable(),
 });
 export type ProductInput = z.input<typeof productSchema>;
@@ -49,7 +49,7 @@ function invalid(err: z.ZodError): ActionResult {
   return { ok: false, error: err.issues[0]?.message ?? "Data belum lengkap.", fields };
 }
 
-/** Pelanggaran kunci unik MySQL; drizzle membungkus galat asli di `cause`. */
+/** Pelanggaran kunci unik MySQL; drizzle membungkus error asli di `cause`. */
 function isDuplicate(err: unknown): boolean {
   for (let e = err; e && typeof e === "object"; e = (e as { cause?: unknown }).cause) {
     if ((e as { code?: string }).code === "ER_DUP_ENTRY") return true;
@@ -71,9 +71,9 @@ export async function saveProduct(input: ProductInput): Promise<ActionResult> {
   const isBean = category.kind === "biji";
   if (isBean) {
     const fields: Record<string, string> = {};
-    if (!data.roastLevel) fields.roastLevel = "Pilih tingkat sangrai.";
+    if (!data.roastLevel) fields.roastLevel = "Pilih roast level.";
     if (!data.weightGram) fields.weightGram = "Isi berat per kantong.";
-    if (Object.keys(fields).length) return { ok: false, error: "Lengkapi atribut biji kopi.", fields };
+    if (Object.keys(fields).length) return { ok: false, error: "Lengkapi atribut beans.", fields };
   }
 
   const base = {
@@ -99,7 +99,7 @@ export async function saveProduct(input: ProductInput): Promise<ActionResult> {
       const id = data.id;
       const [found] = await db.select({ id: products.id }).from(products).where(eq(products.id, id));
       if (!found) return { ok: false, error: "Produk tidak ditemukan. Muat ulang halaman." };
-      // Atribut biji di luar kategori biji dibiarkan apa adanya: menu manual brew memakai asal dan catatan rasa
+      // Atribut biji di luar kategori biji dibiarkan apa adanya: menu manual brew memakai asal dan tasting notes
       // walau formulirnya tidak menampilkan kolom itu.
       await db
         .update(products)

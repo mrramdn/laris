@@ -3,7 +3,7 @@ import { RoastMeter } from "@/components/roast-meter";
 import { ROAST_LABEL } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
-/** Empat tombol tingkat sangrai, masing-masing dengan meternya. */
+/** Empat tombol roast level, masing-masing dengan meternya. */
 export function RoastLevelPicker({
   value,
   onChange,
@@ -14,7 +14,7 @@ export function RoastLevelPicker({
   invalid?: boolean;
 }) {
   return (
-    <div className="grid grid-cols-4 gap-1.5" role="radiogroup" aria-label="Tingkat sangrai">
+    <div className="grid grid-cols-4 gap-1.5" role="radiogroup" aria-label="Roast level">
       {ROAST_LEVELS.map((level) => {
         const on = value === level;
         return (

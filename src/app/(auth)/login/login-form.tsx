@@ -27,10 +27,10 @@ export function LoginForm() {
   return (
     <div>
       <form ref={form} action={action} className="space-y-4">
-        <Field label="Nama pengguna">
+        <Field label="Username">
           <Input name="username" autoComplete="username" autoCapitalize="none" defaultValue={state.username} required autoFocus />
         </Field>
-        <Field label="Kata sandi">
+        <Field label="Password">
           <Input name="password" type="password" autoComplete="current-password" required />
         </Field>
         {state.error ? (

@@ -15,7 +15,7 @@ const ITEMS = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, admin: true, group: "Kelola" },
   { href: "/produk", label: "Produk", icon: Package, admin: true, group: "Kelola" },
   { href: "/stok", label: "Stok", icon: Boxes, admin: true, group: "Kelola" },
-  { href: "/sangrai", label: "Sangrai", icon: Flame, admin: true, group: "Kelola" },
+  { href: "/beans", label: "Beans", icon: Flame, admin: true, group: "Kelola" },
   { href: "/pengguna", label: "Pengguna", icon: Users, admin: true, group: "Kelola" },
 ] as const;
 

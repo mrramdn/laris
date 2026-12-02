@@ -4,14 +4,14 @@ export type CategoryKind = Category["kind"];
 
 export const KIND_LABEL: Record<CategoryKind, string> = {
   minuman: "Minuman",
-  biji: "Biji kopi",
+  biji: "Beans",
   lainnya: "Lainnya",
 };
 
 export const KIND_HINT: Record<CategoryKind, string> = {
   minuman: "Dibuat per pesanan. Stok biasanya tidak dilacak.",
-  biji: "Punya asal, proses, tingkat sangrai dan berat per kantong. Stoknya bertambah dari sangrai.",
-  lainnya: "Makanan, alat seduh dan merchandise.",
+  biji: "Punya asal, proses, roast level dan berat per kantong. Stoknya bertambah dari roasting.",
+  lainnya: "Makanan, alat brewing dan merchandise.",
 };
 
 export const KIND_TONE = { minuman: "info", biji: "accent", lainnya: "neutral" } as const;

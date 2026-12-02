@@ -17,7 +17,7 @@ export function DialogFooter({ children, start, className }: { children: ReactNo
   );
 }
 
-/** Pesan galat dari server di atas tombol simpan. */
+/** Pesan error dari server di atas tombol simpan. */
 export function FormError({ message }: { message: string | null | undefined }) {
   if (!message) return null;
   return (

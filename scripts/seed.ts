@@ -18,7 +18,7 @@ async function main() {
       return;
     }
     const result = await seed(db);
-    console.log(`Data contoh masuk: ${result.products} produk, ${result.sales} transaksi, ${result.roasts} batch sangrai.`);
+    console.log(`Data contoh masuk: ${result.products} produk, ${result.sales} transaksi, ${result.roasts} batch roasting.`);
     for (const a of DEMO_ACCOUNTS) console.log(`  ${a.role.padEnd(5)}  ${a.username} / ${a.password}`);
   } finally {
     await pool.end();

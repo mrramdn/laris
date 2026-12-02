@@ -37,7 +37,7 @@ export function StockList({ rows }: { rows: StockRow[] }) {
         <EmptyState
           icon={<Boxes className="size-5" strokeWidth={1.9} />}
           title="Belum ada produk yang dilacak"
-          description="Nyalakan Lacak stok pada produk seperti biji kopi, makanan atau merchandise."
+          description="Nyalakan Lacak stok pada produk seperti beans, makanan atau merchandise."
           action={
             <Link href="/produk" className={buttonClass("secondary")}>
               Buka produk

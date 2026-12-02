@@ -204,7 +204,7 @@ export function ProductDialog({
         </div>
 
         {isBean ? (
-          <FormSection title="Biji kopi" hint="Tampil di kasir dan dipakai saat mencatat batch sangrai." className="mt-6">
+          <FormSection title="Beans" hint="Tampil di kasir dan dipakai saat mencatat batch roasting." className="mt-6">
             <div className="grid grid-cols-2 gap-x-3 gap-y-4">
               <Field label="Asal" error={fields.origin} className="col-span-2">
                 <Input value={form.origin} onChange={(e) => update("origin", e.target.value)} maxLength={80} placeholder="Mis. Aceh Tengah · 1.500 mdpl" />
@@ -230,11 +230,11 @@ export function ProductDialog({
                 </span>
               </Field>
               <div className="col-span-2">
-                <p className="mb-1.5 text-[13px] font-medium text-ink-2">Tingkat sangrai</p>
+                <p className="mb-1.5 text-[13px] font-medium text-ink-2">Roast level</p>
                 <RoastLevelPicker value={form.roastLevel} onChange={(v) => update("roastLevel", v)} invalid={Boolean(fields.roastLevel)} />
                 {fields.roastLevel ? <p className="mt-1 text-xs text-danger">{fields.roastLevel}</p> : null}
               </div>
-              <Field label="Catatan rasa" error={fields.tastingNotes} className="col-span-2">
+              <Field label="Tasting notes" error={fields.tastingNotes} className="col-span-2">
                 <Input value={form.tastingNotes} onChange={(e) => update("tastingNotes", e.target.value)} maxLength={120} placeholder="Mis. Jeruk, teh hitam, gula merah" />
               </Field>
             </div>
@@ -246,7 +246,7 @@ export function ProductDialog({
             checked={form.trackStock}
             onChange={(v) => update("trackStock", v)}
             label="Lacak stok"
-            hint="Untuk barang jadi seperti biji kopi, makanan dan merchandise. Minuman yang dibuat per pesanan biasanya tidak dilacak."
+            hint="Untuk barang jadi seperti beans, makanan dan merchandise. Minuman yang dibuat per pesanan biasanya tidak dilacak."
           />
           {form.trackStock ? (
             <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-4">

@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 export const controlClass =
   "w-full h-10 rounded-control border border-line-strong bg-surface px-3 text-sm text-ink placeholder:text-ink-4 transition-[border-color,box-shadow] hover:border-ink-4 focus:border-accent focus:ring-4 focus:ring-accent/15 focus:outline-none disabled:bg-sunken disabled:text-ink-3";
 
-/** Label, kontrol, lalu petunjuk atau pesan galat di bawahnya. */
+/** Label, kontrol, lalu petunjuk atau pesan error di bawahnya. */
 export function Field({
   label,
   hint,

@@ -26,7 +26,7 @@ const MOVEMENT_TONE = {
   keluar: "danger",
   opname: "info",
   penjualan: "neutral",
-  sangrai: "accent",
+  roasting: "accent",
   batal: "warn",
 } as const;
 
@@ -140,7 +140,7 @@ export default async function StokPage(props: PageProps<"/stok">) {
           <EmptyState
             icon={<History className="size-5" strokeWidth={1.9} />}
             title={filtered ? "Tidak ada mutasi yang cocok" : "Belum ada mutasi"}
-            description={filtered ? "Coba produk atau jenis lain." : "Penjualan, barang masuk, opname dan hasil sangrai akan tercatat di sini."}
+            description={filtered ? "Coba produk atau jenis lain." : "Penjualan, barang masuk, opname dan hasil roasting akan tercatat di sini."}
             action={
               filtered ? (
                 <Link href="/stok#riwayat" scroll={false} className={buttonClass("secondary")}>
