@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+/*
+  Sistem desain Laris: bersih dan lembut.
+  Latar abu sangat terang, kartu putih dengan bayangan halus, satu warna utama oranye (teks di atasnya putih),
+  dan satu keluarga huruf sans. Angka memakai lebar tetap (tabular) supaya kolom lurus.
+*/
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-sunken: #f1f3f6;
+  --color-line: #e8eaee;
+  --color-line-strong: #d5d9e0;
+
+  --color-ink: #1b1f27;
+  --color-ink-2: #4b5362;
+  --color-ink-3: #7b8494;
+  --color-ink-4: #a9b0bd;
+
+  --color-accent: #ea580c;
+  --color-accent-strong: #d14a06;
+  --color-accent-soft: #fff1e7;
+  --color-accent-ink: #b84208;
+
+  --color-danger: #d92d20;
+  --color-danger-soft: #fef0ee;
+  --color-warn: #b45309;
+  --color-warn-soft: #fef4dc;
+  --color-ok: #15803d;
+  --color-ok-soft: #e3f6ea;
+  --color-info: #2563eb;
+  --color-info-soft: #e8f0fe;
+
+  --radius-card: 1rem;
+  --radius-control: 0.625rem;
+
+  --shadow-pop: 0 4px 8px -2px rgb(27 31 39 / 0.06), 0 20px 40px -12px rgb(27 31 39 / 0.22);
+  --shadow-card: 0 1px 2px rgb(27 31 39 / 0.04), 0 1px 3px rgb(27 31 39 / 0.03);
+  --shadow-lift: 0 2px 4px rgb(27 31 39 / 0.04), 0 8px 20px -6px rgb(27 31 39 / 0.12);
+
+  --animate-rise: rise 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-fade: fade 0.18s ease-out both;
+  --animate-sheet: sheet 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pop: pop 0.22s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes sheet {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.85);
+    }
+    to {
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.015em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+  button,
+  [role="button"],
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer utilities {
+  /* Angka uang dan jumlah: lebar tetap supaya kolom lurus. */
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Keterangan kecil di atas nilai: "Total", "Stok", "SKU". */
+  .eyebrow {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    color: var(--color-ink-3);
+  }
+  .scroll-slim {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Cetak struk: hanya elemen bertanda data-print yang keluar, selebar kertas thermal 80 mm. */
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 4mm;
+  }
+  body {
+    background: #fff;
+  }
+  body * {
+    visibility: hidden;
+  }
+  [data-print],
+  [data-print] * {
+    visibility: visible;
+  }
+  [data-print] {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+}

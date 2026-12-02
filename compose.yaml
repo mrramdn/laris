@@ -1,0 +1,34 @@
+# Laris di laptop: `docker compose up -d db` untuk pengembangan (pnpm dev), atau
+# `docker compose --profile app up -d --build` untuk menjalankan aplikasi dan databasenya di http://localhost:3000.
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: laris
+      MYSQL_USER: laris
+      MYSQL_PASSWORD: ${DB_PASSWORD:-laris-dev}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci"]
+    ports: ["127.0.0.1:3307:3306"]
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u laris -p$$MYSQL_PASSWORD --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  web:
+    build: .
+    profiles: [app]
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: mysql://laris:${DB_PASSWORD:-laris-dev}@db:3306/laris
+      SEED_ON_EMPTY: "true"
+      COOKIE_SECURE: "false"
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  db-data:
